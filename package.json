@@ -3,6 +3,18 @@
   "version": "0.2.0",
   "private": true,
   "description": "Tavora — Every Device. Every Idea. Universal Interactive Whiteboard.",
+  "author": {
+    "name": "ducnm9",
+    "url": "https://github.com/ducnm9"
+  },
+  "homepage": "https://github.com/ducnm9/TAVORA#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ducnm9/TAVORA.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ducnm9/TAVORA/issues"
+  },
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",

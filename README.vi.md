@@ -7,6 +7,8 @@
 **Every Device. Every Idea.**
 Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào, đè lên bất cứ thứ gì đang hiện trên màn hình.
 
+[![Bản mới nhất](https://img.shields.io/github/v/release/ducnm9/TAVORA?include_prereleases&label=release)](https://github.com/ducnm9/TAVORA/releases/latest)
+
 [English](README.md) · **Tiếng Việt**
 
 <img src="docs/media/demo.gif" alt="Vẽ trên iPad hiện ngay trên máy chiếu, trên bảng trắng và đè lên slide" width="860">
@@ -47,7 +49,7 @@ Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào,
 
 ## Cài đặt
 
-Tải bộ cài cho máy của bạn ở trang **Releases**.
+Tải bộ cài cho máy của bạn ở trang [**Releases**](https://github.com/ducnm9/TAVORA/releases/latest).
 
 | Hệ điều hành | File |
 |---|---|
@@ -104,6 +106,12 @@ chmod +x tavora_*.AppImage && ./tavora_*.AppImage
 
 Vẽ từ Pad khi lớp phủ đang ẩn sẽ tự hiện lại. Trên Pad, nút **chỉ vẽ bằng bút** giúp bỏ qua lòng bàn tay và ngón tay.
 
+### Cập nhật
+
+Mỗi ngày một lần, khi mở app, Tavora kiểm tra GitHub Releases (có thể tắt trong mục **Giới thiệu**). Khi có bản mới hơn, Studio hiện nhãn **Có bản cập nhật**; mở ra và bấm **Tải bản mới** để tải bộ cài mới. Bạn cũng có thể kiểm tra bất cứ lúc nào từ menu **Tavora → Check for Updates…** hoặc nút ⓘ trong Studio.
+
+Việc kiểm tra chỉ gửi một yêu cầu tới API công khai của GitHub; không có thông tin nào về bạn hay phòng vẽ rời khỏi máy.
+
 **Ngôn ngữ:** bấm nút `EN` / `VI` ở thanh trên cùng, hoặc thêm `?lang=vi` / `?lang=en` vào bất kỳ link nào (tiện khi tạo mã QR).
 
 ## Phát triển
@@ -130,6 +138,10 @@ Cấu trúc thư mục, quy trình phát hành và lộ trình: xem [README ti�
 - Ở chế độ Slide, Pad chưa thấy được slide phía dưới (dự kiến: xem trước màn hình trình chiếu ngay trên Pad).
 - Phòng lưu trong bộ nhớ: thoát app là mất. Phòng chưa có mật khẩu: ai cùng Wi‑Fi có mã 6 số đều vào được.
 - Bộ cài chưa được ký số (xem hướng dẫn cài đặt ở trên).
+
+## Tác giả
+
+Tạo bởi [**ducnm9**](https://github.com/ducnm9). Mã nguồn: [github.com/ducnm9/TAVORA](https://github.com/ducnm9/TAVORA). Gặp lỗi hoặc có ý tưởng? [Mở một issue](https://github.com/ducnm9/TAVORA/issues/new/choose).
 
 ## Đóng góp
 

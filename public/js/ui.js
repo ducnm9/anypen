@@ -28,6 +28,9 @@ export const ICON = {
   laptop: svg('<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>'),
   board: svg('<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21l4-4 4 4"/><path d="M7 12c2-3 4-3 5-1s3 2 5-2"/>'),
   slide: svg('<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v4M8 21h8"/><path d="M14 7l3 3-5 5H9v-3z"/>'),
+  info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
+  github: svg('<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.7 1.3 5.6 1.6 5.6 1.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 8.2c0 4.8 3 5.9 5.8 6.2A3 3 0 0 0 9.2 16.7V21"/>'),
+  refresh: svg('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   x: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
 };
 

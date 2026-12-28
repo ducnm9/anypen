@@ -16,6 +16,8 @@
     <span class="pill" id="status" data-s="connecting">Đang kết nối</span>
     <span class="mode-chip app-only" id="modeChip" hidden>Lớp phủ: tắt</span>
     <span class="spacer"></span>
+    <button class="pill update-pill" id="updatePill" hidden>Có bản cập nhật</button>
+    <button class="btn sm ghost icon-only" id="aboutBtn" title="Giới thiệu Tavora" aria-label="Giới thiệu Tavora"></button>
     <button class="btn sm" id="openDisplay"></button>
   </header>
   <main>
@@ -123,14 +125,19 @@ $('logo').innerHTML = LOGO;
 $('roomCode').textContent = room;
 $('openDisplay').innerHTML = `${ICON.monitor}<span>Mở màn hình trình chiếu</span>`;
 $('openDisplay').before(langSwitch());
+$('aboutBtn').innerHTML = ICON.info;
+$('aboutClose').innerHTML = ICON.x;
+$('checkUpdate').innerHTML = `${ICON.refresh}<span>Kiểm tra</span>`;
 for (const b of document.querySelectorAll('[data-copy]')) b.innerHTML = ICON.copy;
 
 // ----- Links & QR -----
 let base = location.origin;
 let isApp = false;
+let appVersion = '';
 try {
   const info = await (await fetch('/api/info')).json();
   isApp = !!info.app;
+  appVersion = info.version || '';
   if (/^(localhost|127\.)/.test(location.hostname)) base = info.base;
   if (/localhost/.test(base)) $('lanHint').textContent = 'Máy này chưa kết nối mạng LAN, nên thiết bị khác chưa vào được. Hãy kết nối Wi‑Fi rồi tải lại trang.';
 } catch {}
@@ -282,7 +289,104 @@ window.addEventListener('paste', (e) => {
   if (files.length) { e.preventDefault(); upload(files); }
 });
 
+// ----- About & updates -----
+const REPO_API = 'https://api.github.com/repos/ducnm9/TAVORA/releases/latest';
+$('aboutVersion').textContent = appVersion || '–';
+
+// Project links open in the system browser inside the app, in a new tab in a normal browser.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-ext]');
+  if (!a || a.hidden) return;
+  e.preventDefault();
+  if (isApp) fetch('/api/app/open', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: a.href }) });
+  else window.open(a.href, '_blank', 'noopener');
+});
+
+const cmp = (a, b) => {
+  const pa = a.split(/[.-]/).map((x) => parseInt(x, 10) || 0), pb = b.split(/[.-]/).map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < 3; i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  return 0;
+};
+
+async function checkUpdates(manual = false) {
+  if (manual) { about(); $('updateStatus').textContent = t('Đang kiểm tra…'); }
+  $('checkUpdate').disabled = true;
+  try {
+    const r = await fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    if (r.status === 404) { $('updateStatus').textContent = t('Chưa có bản phát hành nào trên GitHub.'); return; }
+    if (!r.ok) throw new Error(String(r.status));
+    const rel = await r.json();
+    const latest = String(rel.tag_name || '').replace(/^v/, '');
+    localStorage.setItem('tavora.lastUpdateCheck', String(Date.now()));
+    if (appVersion && latest && cmp(latest, appVersion) > 0) {
+      $('updateStatus').textContent = t('Đã có bản {v}. Bạn đang dùng {cur}.', { v: latest, cur: appVersion });
+      $('getUpdate').href = rel.html_url;
+      $('getUpdate').hidden = false;
+      $('updatePill').hidden = false;
+      $('updatePill').textContent = t('Có bản cập nhật {v}', { v: latest });
+    } else {
+      $('updateStatus').textContent = t('Bạn đang dùng bản mới nhất ({v}).', { v: appVersion || latest });
+      $('getUpdate').hidden = true;
+      $('updatePill').hidden = true;
+    }
+  } catch {
+    if (manual) $('updateStatus').textContent = t('Không kiểm tra được cập nhật. Kiểm tra kết nối Internet rồi thử lại.');
+  } finally {
+    $('checkUpdate').disabled = false;
+  }
+}
+
+function about() {
+  $('about').hidden = false;
+  $('aboutClose').focus();
+}
+const closeAbout = () => { $('about').hidden = true; $('aboutBtn').focus(); };
+$('aboutBtn').addEventListener('click', about);
+$('aboutClose').addEventListener('click', closeAbout);
+$('about').addEventListener('click', (e) => { if (e.target.id === 'about') closeAbout(); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('about').hidden) closeAbout(); });
+$('checkUpdate').addEventListener('click', () => checkUpdates(true));
+$('updatePill').addEventListener('click', () => { about(); });
+
+const auto = localStorage.getItem('tavora.autoUpdate') !== 'off';
+$('autoUpdate').checked = auto;
+$('autoUpdate').addEventListener('change', (e) => localStorage.setItem('tavora.autoUpdate', e.target.checked ? 'on' : 'off'));
+// Check quietly at most once a day, only in the desktop app.
+const last = +localStorage.getItem('tavora.lastUpdateCheck') || 0;
+if (isApp && auto && Date.now() - last > 24 * 3600 * 1000) checkUpdates(false);
+
+// Called from the native app menu (About Tavora / Check for Updates…).
+window.tavora = { about, checkUpdates };
+
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 </script>
+<div class="overlay" id="about" hidden>
+  <div class="card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="tb-btn about-close" id="aboutClose" aria-label="Đóng"></button>
+    <div class="about-head">
+      <img src="/app-icon.png" width="64" height="64" alt="">
+      <div>
+        <h2 id="aboutTitle">Tavora</h2>
+        <p>Every Device. Every Idea.</p>
+        <p class="about-ver">Phiên bản <span id="aboutVersion">–</span></p>
+      </div>
+    </div>
+    <p>Bảng vẽ tương tác cho mọi thiết bị: vẽ từ iPad, máy tính bảng hay điện thoại, đè lên bất cứ thứ gì trên màn hình.</p>
+    <dl class="about-meta">
+      <dt>Tác giả</dt><dd><a href="https://github.com/ducnm9" data-ext>ducnm9</a></dd>
+      <dt>Mã nguồn</dt><dd><a href="https://github.com/ducnm9/TAVORA" data-ext>github.com/ducnm9/TAVORA</a></dd>
+      <dt>Hỗ trợ</dt><dd><a href="https://github.com/ducnm9/TAVORA/issues/new/choose" data-ext>Báo lỗi hoặc đề xuất tính năng</a></dd>
+    </dl>
+    <div class="about-update">
+      <div class="about-update-row">
+        <span id="updateStatus" aria-live="polite">Chưa kiểm tra cập nhật.</span>
+        <button class="btn sm" id="checkUpdate"></button>
+      </div>
+      <a class="btn primary sm" id="getUpdate" href="#" data-ext hidden>Tải bản mới</a>
+      <label class="check"><input type="checkbox" id="autoUpdate"> Tự kiểm tra cập nhật khi mở app</label>
+    </div>
+    <p class="about-foot">© 2026 ducnm9 · <a href="https://github.com/ducnm9/TAVORA/releases" data-ext>Ghi chú phát hành</a></p>
+  </div>
+</div>
 </body>
 </html>

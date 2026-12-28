@@ -7,10 +7,12 @@ mod server;
 
 use server::{Action, AppEvent, DisplayInfo, Mode, Shared};
 use std::sync::{Arc, Mutex};
+use tauri::menu::{MenuBuilder, MenuItem, SubmenuBuilder};
 use tauri::{
     AppHandle, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
 };
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+use tauri_plugin_opener::OpenerExt;
 
 const BASE_PORT: u16 = 4310;
 
@@ -122,8 +124,60 @@ fn on_mode(app: &AppHandle, mode: Mode) {
     }
 }
 
+fn open_link(app: &AppHandle, url: &str) {
+    if server::allowed_url(url) {
+        let _ = app.opener().open_url(url, None::<&str>);
+    }
+}
+
+/// Runs a function exposed by the Studio page (`window.tavora`).
+fn studio_call(app: &AppHandle, js: &str) {
+    if let Some(w) = app.get_webview_window("studio") {
+        let _ = w.show();
+        let _ = w.set_focus();
+        let _ = w.eval(js);
+    }
+}
+
+fn build_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    let about = MenuItem::with_id(app, "about", "About Tavora", true, None::<&str>)?;
+    let updates = MenuItem::with_id(app, "updates", "Check for Updates…", true, None::<&str>)?;
+    let app_menu = SubmenuBuilder::new(app, "Tavora")
+        .item(&about)
+        .item(&updates)
+        .separator()
+        .services()
+        .separator()
+        .hide()
+        .hide_others()
+        .show_all()
+        .separator()
+        .quit()
+        .build()?;
+    let edit = SubmenuBuilder::new(app, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
+    let window = SubmenuBuilder::new(app, "Window").minimize().maximize().separator().close_window().build()?;
+    let help = SubmenuBuilder::new(app, "Help")
+        .text("repo", "Tavora on GitHub")
+        .text("issues", "Report an Issue…")
+        .text("releases", "Release Notes")
+        .build()?;
+    MenuBuilder::new(app).items(&[&app_menu, &edit, &window, &help]).build()
+}
+
+fn on_menu(app: &AppHandle, id: &str) {
+    match id {
+        "about" => studio_call(app, "window.tavora && window.tavora.about()"),
+        "updates" => studio_call(app, "window.tavora && window.tavora.checkUpdates(true)"),
+        "repo" => open_link(app, server::REPO_URL),
+        "issues" => open_link(app, &format!("{}/issues/new/choose", server::REPO_URL)),
+        "releases" => open_link(app, &format!("{}/releases", server::REPO_URL)),
+        _ => {}
+    }
+}
+
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, shortcut, event| {
@@ -166,6 +220,16 @@ pub fn run() {
                 .inner_size(1360.0, 860.0)
                 .min_inner_size(900.0, 600.0)
                 .build()?;
+            // App menu with About / Check for Updates / Help. On macOS it is the global menu bar;
+            // elsewhere it belongs to the Studio window only, so the overlay stays chrome-less.
+            let menu = build_menu(&handle)?;
+            #[cfg(target_os = "macos")]
+            app.set_menu(menu)?;
+            #[cfg(not(target_os = "macos"))]
+            if let Some(w) = app.get_webview_window("studio") {
+                w.set_menu(menu)?;
+            }
+            app.on_menu_event(|app, event| on_menu(app, event.id().as_ref()));
 
             let overlay_url = format!("{base}/overlay?room={room}").parse()?;
             let overlay = WebviewWindowBuilder::new(app, "overlay", WebviewUrl::External(overlay_url))
@@ -198,6 +262,7 @@ pub fn run() {
                     match ev {
                         AppEvent::Mode { room, mode } if room == primary => on_mode(&handle, mode),
                         AppEvent::Mode { .. } => {}
+                        AppEvent::OpenUrl(url) => open_link(&handle, &url),
                         AppEvent::SelectDisplay(i) => {
                             let st = handle.state::<AppState>();
                             *st.display.lock().unwrap() = i;

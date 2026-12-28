@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -216,6 +217,25 @@ a:hover { text-decoration: underline; }
 .tb-mode { width: auto; padding: 0 10px; gap: 6px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
 .tb-mode span { white-space: nowrap; }
 html[lang="en"] .pad .tv-bg.bg-transparent::after, html[lang="en"] .studio .tv-bg.bg-transparent::after { content: "Drawing over slides"; }
+.icon-only { width: 32px; padding: 0; }
+.update-pill { cursor: pointer; color: var(--accent); border-color: rgba(255,106,61,.5); background: rgba(255,106,61,.08); }
+.update-pill::before { background: var(--accent); }
+.about-card { position: relative; width: min(460px, 100%); gap: 16px; }
+.about-close { position: absolute; top: 10px; right: 10px; }
+.about-head { display: flex; gap: 16px; align-items: center; }
+.about-head img { border-radius: 14px; }
+.about-head h2 { font-size: 22px; }
+.about-head p { margin: 2px 0 0; }
+.about-ver { font-family: var(--mono); font-size: 12px; }
+.about-meta { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 13px; }
+.about-meta dt { color: var(--muted); }
+.about-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.about-update { display: grid; gap: 10px; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.about-update-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.about-update .btn.primary { justify-self: start; }
+.check { display: flex !important; flex-direction: row; align-items: center; gap: 8px; font-size: 12.5px; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.about-foot { font-size: 12px; }
 .lang-switch { font-family: var(--mono); letter-spacing: .06em; min-width: 40px; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .seg button { height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; }

@@ -33,6 +33,14 @@ const MAX_UPLOAD: usize = 20 * 1024 * 1024;
 const ROOM_TTL: Duration = Duration::from_secs(12 * 60 * 60);
 const PALETTE: [&str; 8] = ["#FF6A3D", "#3DA5FF", "#2BD9A0", "#F5C542", "#B67CFF", "#FF5C8A", "#5CE1E6", "#9BE15D"];
 pub const SLIDE_PAGE: &str = "slide";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const REPO_URL: &str = "https://github.com/ducnm9/TAVORA";
+pub const AUTHOR_URL: &str = "https://github.com/ducnm9";
+
+/// Only links into the project or the author's profile may be opened from the UI.
+pub fn allowed_url(url: &str) -> bool {
+    url == AUTHOR_URL || url == REPO_URL || url.starts_with(&format!("{REPO_URL}/"))
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -55,6 +63,7 @@ pub enum Action {
 pub enum AppEvent {
     Mode { room: String, mode: Mode },
     SelectDisplay(usize),
+    OpenUrl(String),
 }
 
 #[derive(Clone, Serialize)]
@@ -294,6 +303,7 @@ pub fn router(shared: Arc<Shared>) -> Router {
         .route("/api/qr", get(qr))
         .route("/api/app/displays", get(displays))
         .route("/api/app/display", post(select_display))
+        .route("/api/app/open", post(open_url))
         .route("/media/{code}/{id}", get(media))
         .route("/ws", get(ws))
         .fallback(get(assets))
@@ -336,7 +346,10 @@ async fn room_info(State(s): State<Arc<Shared>>, Path(code): Path<String>) -> Re
 
 async fn info(State(s): State<Arc<Shared>>) -> Response {
     let base = s.lan_base();
-    no_store(Json(json!({ "port": s.port, "base": base, "addresses": [base], "app": s.app })))
+    no_store(Json(json!({
+        "port": s.port, "base": base, "addresses": [base], "app": s.app,
+        "version": VERSION, "repo": REPO_URL, "author": { "name": "ducnm9", "url": AUTHOR_URL },
+    })))
 }
 
 async fn qr(Query(q): Query<HashMap<String, String>>) -> Response {
@@ -407,6 +420,28 @@ async fn select_display(
         let _ = tx.send(AppEvent::SelectDisplay(i as usize));
     }
     no_store(Json(json!({ "ok": true })))
+}
+
+/// Opens a project link in the system browser (desktop app only, this machine only).
+async fn open_url(
+    State(s): State<Arc<Shared>>,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    Json(v): Json<Value>,
+) -> Response {
+    if !addr.ip().is_loopback() {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    let url = v["url"].as_str().unwrap_or_default().to_string();
+    if !allowed_url(&url) {
+        return StatusCode::BAD_REQUEST.into_response();
+    }
+    match &s.events {
+        Some(tx) => {
+            let _ = tx.send(AppEvent::OpenUrl(url));
+            no_store(Json(json!({ "ok": true })))
+        }
+        None => StatusCode::NOT_IMPLEMENTED.into_response(),
+    }
 }
 
 async fn assets(uri: Uri) -> Response {

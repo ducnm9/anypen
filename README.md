@@ -7,7 +7,8 @@
 **Every Device. Every Idea.**
 Universal interactive whiteboard: draw from any device, on top of anything on your screen.
 
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/ducnm9/TAVORA/actions/workflows/ci.yml/badge.svg)](https://github.com/ducnm9/TAVORA/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/ducnm9/TAVORA?include_prereleases&label=release)](https://github.com/ducnm9/TAVORA/releases/latest)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-555)
 ![Built with Tauri](https://img.shields.io/badge/built_with-Tauri_2-24C8DB?logo=tauri&logoColor=white)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-ff6a3d)
@@ -52,7 +53,7 @@ Presenters keep running into the same problems:
 
 ## Install
 
-Download the installer for your system from the **Releases** page.
+Download the installer for your system from the [**Releases**](https://github.com/ducnm9/TAVORA/releases/latest) page.
 
 | System | File |
 |---|---|
@@ -81,7 +82,7 @@ The app is not notarized by Apple yet, so macOS blocks it the first time. Pick o
 xattr -dr com.apple.quarantine /Applications/Tavora.app
 ```
 
-You only need to do this once. Only bypass the warning for a copy you downloaded from this repository's Releases page.
+You only need to do this once. Only bypass the warning for a copy you downloaded from [this repository's Releases page](https://github.com/ducnm9/TAVORA/releases).
 
 ### Windows SmartScreen
 
@@ -108,6 +109,12 @@ chmod +x tavora_*.AppImage && ./tavora_*.AppImage
 | `Esc` | Hide the overlay (Esc is only captured while the overlay is visible) |
 
 Drawing from a pad while the overlay is hidden shows it again. On the pad, the **pen-only** button ignores your palm and fingers.
+
+### Updates
+
+Tavora checks GitHub Releases once a day when it opens (you can turn this off in **About**). When a newer version exists, Studio shows an **Update available** badge; open it and click **Download update** to get the new installer. You can also check any time from the menu **Tavora → Check for Updates…** or the ⓘ button in Studio.
+
+The check only sends a request to the public GitHub API; nothing about you or your rooms leaves your computer.
 
 **Language:** use the `EN` / `VI` button in the header, or add `?lang=en` / `?lang=vi` to any link (handy for QR codes).
 
@@ -165,7 +172,12 @@ scripts/record-demo.mjs Records the screenshots and demo video
 - Next/previous slide from the pad (remote control)
 - Automatic palm rejection, shape recognition, zoom-to-write
 - Save sessions and share them as PDF via QR code
+- One-click in-app updates (signed auto-install)
 - Native iPad and Android apps with automatic discovery (no QR needed)
+
+## Author
+
+Made by [**ducnm9**](https://github.com/ducnm9). Source code: [github.com/ducnm9/TAVORA](https://github.com/ducnm9/TAVORA). Found a bug or have an idea? [Open an issue](https://github.com/ducnm9/TAVORA/issues/new/choose).
 
 ## Contributing
 

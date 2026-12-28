@@ -13,7 +13,7 @@ Universal interactive whiteboard: draw from any device, on top of anything on yo
 ![Built with Tauri](https://img.shields.io/badge/built_with-Tauri_2-24C8DB?logo=tauri&logoColor=white)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-ff6a3d)
 
-**English** · [Tiếng Việt](README.vi.md)
+**[Website](https://ducnm9.github.io/anypen/)** · **English** · [Tiếng Việt](README.vi.md)
 
 <img src="docs/media/demo.gif" alt="Drawing on an iPad shows up live on the projector, on a whiteboard and over a slide" width="860">
 
@@ -130,6 +130,7 @@ npm install
 npm run dev      # run the desktop app (reload the window to pick up changes in public/)
 npm run check    # JS syntax + rustfmt + clippy, same as CI
 npm run build    # installers in src-tauri/target/release/bundle/
+npm run site     # preview the landing page at http://localhost:4320
 npm run demo     # regenerate docs/media (needs Anypen running, Google Chrome and ffmpeg)
 ```
 
@@ -149,6 +150,7 @@ src-tauri/src/
   lib.rs                Desktop app: windows, overlay, hotkeys, display picker
   mac.rs                macOS: float above full-screen apps without taking focus
 scripts/record-demo.mjs Records the screenshots and demo video
+site/                   Landing page, published to GitHub Pages
 .github/workflows/      CI on every push/PR, installers on every version tag
 ```
 

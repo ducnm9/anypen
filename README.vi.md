@@ -9,7 +9,7 @@ Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào,
 
 [![Bản mới nhất](https://img.shields.io/github/v/release/ducnm9/anypen?include_prereleases&label=release)](https://github.com/ducnm9/anypen/releases/latest)
 
-[English](README.md) · **Tiếng Việt**
+**[Trang web](https://ducnm9.github.io/anypen/?lang=vi)** · [English](README.md) · **Tiếng Việt**
 
 <img src="docs/media/demo.gif" alt="Vẽ trên iPad hiện ngay trên máy chiếu, trên bảng trắng và đè lên slide" width="860">
 
@@ -126,6 +126,7 @@ npm install
 npm run dev      # chạy app desktop (sửa file trong public/ chỉ cần tải lại cửa sổ)
 npm run check    # cú pháp JS + rustfmt + clippy, giống CI
 npm run build    # bộ cài nằm ở src-tauri/target/release/bundle/
+npm run site     # xem trước landing page tại http://localhost:4320
 npm run demo     # tạo lại ảnh/video trong docs/media (cần Anypen đang chạy, Google Chrome và ffmpeg)
 ```
 

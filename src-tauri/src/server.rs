@@ -36,10 +36,11 @@ pub const SLIDE_PAGE: &str = "slide";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const REPO_URL: &str = "https://github.com/ducnm9/anypen";
 pub const AUTHOR_URL: &str = "https://github.com/ducnm9";
+pub const SITE_URL: &str = "https://ducnm9.github.io/anypen/";
 
 /// Only links into the project or the author's profile may be opened from the UI.
 pub fn allowed_url(url: &str) -> bool {
-    url == AUTHOR_URL || url == REPO_URL || url.starts_with(&format!("{REPO_URL}/"))
+    url == AUTHOR_URL || url == REPO_URL || url.starts_with(SITE_URL) || url.starts_with(&format!("{REPO_URL}/"))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Serialize)]

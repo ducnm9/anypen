@@ -7,7 +7,7 @@
     "name": "ducnm9",
     "url": "https://github.com/ducnm9"
   },
-  "homepage": "https://github.com/ducnm9/anypen#readme",
+  "homepage": "https://ducnm9.github.io/anypen/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ducnm9/anypen.git"
@@ -23,7 +23,8 @@
     "check:rust": "cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings",
     "check": "npm run check:web && npm run check:rust",
     "fmt": "cd src-tauri && cargo fmt",
-    "demo": "node scripts/record-demo.mjs"
+    "demo": "node scripts/record-demo.mjs",
+    "site": "mkdir -p site/media && cp docs/media/* site/media/ && python3 -m http.server 4320 --directory site"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0"

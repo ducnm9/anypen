@@ -113,6 +113,7 @@ const EN = {
     'An interactive whiteboard for every device: draw from an iPad, tablet or phone, on top of anything on your screen.',
   'Tác giả': 'Author',
   'Mã nguồn': 'Source code',
+  'Trang web': 'Website',
   'Hỗ trợ': 'Support',
   'Báo lỗi hoặc đề xuất tính năng': 'Report a bug or suggest a feature',
   'Chưa kiểm tra cập nhật.': 'Not checked for updates yet.',

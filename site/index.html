@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anypen — Every Device. Every Idea.</title>
+<meta name="description" content="Universal interactive whiteboard. Draw from an iPad, tablet or phone, on top of anything on your screen: slides, browsers, videos. Free for macOS, Windows and Linux.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anypen — Every Device. Every Idea.">
+<meta property="og:description" content="Draw from any device, on top of anything on your screen.">
+<meta property="og:image" content="https://ducnm9.github.io/anypen/media/landing.png">
+<meta property="og:url" content="https://ducnm9.github.io/anypen/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #0c0d10; --panel: #14161b; --panel-2: #1b1e24; --line: #262a33;
+  --text: #eceef2; --muted: #8b909c; --accent: #ff6a3d; --accent-ink: #1a0a04;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
+.eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; margin: 0 0 12px; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 14px; }
+h3 { font-size: 17px; margin-bottom: 6px; letter-spacing: -.01em; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+section { padding: 96px 0; }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { max-width: 640px; margin-bottom: 44px; }
+.sec-head p { color: var(--muted); font-size: 17px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; cursor: pointer; font-size: 15px; color: var(--text); }
+.btn:hover { background: #22262e; border-color: #343944; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.primary:hover { background: #ff7d55; }
+.btn.sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
+.btn svg { flex: none; }
+
+/* Nav */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(12,13,16,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo b { letter-spacing: .28em; font-size: 15px; }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 14px; }
+nav ul a { text-decoration: none; color: var(--muted); }
+nav ul a:hover { color: var(--text); }
+.lang { font-family: var(--mono); letter-spacing: .06em; }
+@media (max-width: 760px) { nav ul { display: none; } nav .right { margin-left: auto; } }
+
+/* Hero */
+.hero { padding: 80px 0 72px; border-top: 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(42px, 6vw, 68px); margin: 0 0 20px; font-weight: 750; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { color: var(--muted); font-size: 18px; max-width: 480px; margin-bottom: 30px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.cta-note a { color: var(--muted); }
+.demo { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.demo video, .demo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* Pain/solution */
+.pains { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.pain { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 14px; }
+.pain .q { color: var(--muted); font-size: 15px; }
+.pain .q::before { content: "“"; color: var(--accent); font-weight: 700; margin-right: 2px; }
+.pain .a { display: flex; gap: 10px; }
+.pain .a svg { flex: none; color: var(--accent); margin-top: 3px; }
+@media (max-width: 760px) { .pains { grid-template-columns: 1fr; } }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+.step { padding: 24px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.step::before { counter-increment: step; content: "0" counter(step); display: block; font-family: var(--mono); color: var(--accent); font-size: 13px; margin-bottom: 14px; }
+.step p { color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+/* Modes */
+.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.mode { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.mode img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+.mode div { padding: 22px 24px 24px; }
+.mode p { color: var(--muted); font-size: 15px; }
+.kbd { font-family: var(--mono); font-size: 12px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); white-space: nowrap; }
+@media (max-width: 760px) { .modes { grid-template-columns: 1fr; } }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; }
+.feature svg { color: var(--accent); margin-bottom: 12px; }
+.feature p { color: var(--muted); font-size: 14.5px; }
+@media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .features { grid-template-columns: 1fr; } }
+
+/* Hotkeys */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+.key { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.key .kbd { font-size: 14px; padding: 4px 9px; display: inline-block; margin-bottom: 10px; }
+.key p { color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) { .keys { grid-template-columns: repeat(2, 1fr); } }
+
+/* Download */
+.dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.os { padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); display: grid; gap: 14px; align-content: start; }
+.os.current { border-color: rgba(255,106,61,.55); box-shadow: inset 0 0 0 1px rgba(255,106,61,.25); }
+.os .files { display: grid; gap: 8px; }
+.os .files a { justify-content: space-between; }
+.os .files small { color: var(--muted); font-weight: 400; font-family: var(--mono); font-size: 12px; }
+.rel { margin-top: 18px; font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) { .dl { grid-template-columns: 1fr; } }
+details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 0 20px; margin-top: 12px; }
+details summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+details summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details .body { padding: 0 0 20px; color: var(--muted); font-size: 15px; display: grid; gap: 10px; }
+details ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+details code, .code { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; color: var(--text); }
+.code { display: block; padding: 12px 14px; overflow-x: auto; white-space: nowrap; }
+.install-note { margin-top: 28px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+footer nav { position: static; background: none; border: 0; backdrop-filter: none; }
+footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Anypen">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ff6a3d"/><path d="M9.5 24 16 8.5 22.5 24" fill="none" stroke="#0c0d10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.6" r="2.3" fill="#0c0d10"/></svg>
+      <b>ANYPEN</b>
+    </a>
+    <ul>
+      <li><a href="#how" data-i="nav.how">How it works</a></li>
+      <li><a href="#features" data-i="nav.features">Features</a></li>
+      <li><a href="#download" data-i="nav.download">Download</a></li>
+      <li><a href="https://github.com/ducnm9/anypen">GitHub</a></li>
+    </ul>
+    <div class="right" style="display:flex;gap:8px">
+      <button class="btn sm lang" id="langBtn" type="button"></button>
+      <a class="btn sm primary" href="#download" data-i="nav.get">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i="hero.eyebrow">Universal interactive whiteboard</p>
+        <h1>Every Device.<br><em>Every Idea.</em></h1>
+        <p class="lead" data-i="hero.lead">Draw from an iPad, tablet or phone, on top of anything on your screen: slides, browsers, videos. No app on the drawing device, just scan a QR code.</p>
+        <div class="cta">
+          <a class="btn primary" id="heroDl" href="#download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span id="heroDlText" data-i="hero.dl">Download</span>
+          </a>
+          <a class="btn" href="https://github.com/ducnm9/anypen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.7 1.3 5.6 1.6 5.6 1.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 8.2c0 4.8 3 5.9 5.8 6.2A3 3 0 0 0 9.2 16.7V21"/></svg>
+            <span data-i="hero.gh">View on GitHub</span>
+          </a>
+        </div>
+        <p class="cta-note" data-i="hero.note">Free · macOS, Windows, Linux · Works on your local Wi‑Fi, no account</p>
+      </div>
+      <div class="demo">
+        <video id="demo" src="media/demo.mp4" poster="media/display.png" autoplay muted loop playsinline aria-label="Demo: drawing on an iPad appears live on the projector"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="why.eyebrow">Why Anypen</p>
+        <h2 data-i="why.title">Made for the moments slides are not enough</h2>
+        <p data-i="why.sub">Presenters, teachers and trainers told us the same things.</p>
+      </div>
+      <div class="pains">
+        <div class="pain"><p class="q" data-i="p1.q">I want to circle something on my slide, but drawing with a mouse looks awful and kills the flow.</p>
+          <p class="a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i="p1.a">Slide mode floats a transparent ink layer over PowerPoint, Keynote, Canva, a browser or a video. Draw with a real pen.</span></p></div>
+        <div class="pain"><p class="q" data-i="p2.q">The slide has no room to explain this properly.</p>
+          <p class="a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i="p2.a">Board mode drops a whiteboard over the screen with one hotkey. Press it again and you are back on your slide.</span></p></div>
+        <div class="pain"><p class="q" data-i="p3.q">Interactive boards cost a fortune, and Sidecar only works with a Mac and an iPad.</p>
+          <p class="a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i="p3.a">Any device with a browser becomes the pen: iPad, Android tablets, phones, Windows touch laptops.</span></p></div>
+        <div class="pain"><p class="q" data-i="p4.q">Setting up accounts, drivers and apps eats the first ten minutes of every session.</p>
+          <p class="a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i="p4.a">One QR code. No sign-up, nothing to install on the drawing device, and nothing leaves your local network.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="how.eyebrow">How it works</p>
+        <h2 data-i="how.title">Drawing in under a minute</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3 data-i="s1.t">Open Anypen on your computer</h3><p data-i="s1.p">Studio shows a QR code and picks your projector or second screen for the overlay.</p></div>
+        <div class="step"><h3 data-i="s2.t">Scan with any device</h3><p data-i="s2.p">The camera opens the drawing pad in the browser. Apple Pencil and S Pen pressure just work.</p></div>
+        <div class="step"><h3 data-i="s3.t">Present and draw</h3><p data-i="s3.p">Switch between Board and Slide with a hotkey or from the pad. Ink appears instantly for everyone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="modes.eyebrow">Two modes</p>
+        <h2 data-i="modes.title">A whiteboard and a pen for your slides</h2>
+        <p data-i="modes.sub">Each mode keeps its own ink, so switching back and forth never loses anything.</p>
+      </div>
+      <div class="modes">
+        <div class="mode"><img src="media/studio.png" alt="" loading="lazy">
+          <div><h3><span data-i="m1.t">Board</span> · <span class="kbd">⌃⌥B</span></h3><p data-i="m1.p">A whiteboard covers the screen: white, blackboard, grid, lines or dots, with as many pages as you need.</p></div></div>
+        <div class="mode"><img src="media/pad.png" alt="" loading="lazy">
+          <div><h3><span data-i="m2.t">Slide</span> · <span class="kbd">⌃⌥S</span></h3><p data-i="m2.p">A transparent layer on top of whatever is on screen. Mouse clicks pass through, so you still control your slideshow.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="f.eyebrow">Features</p>
+        <h2 data-i="f.title">Everything a presenter needs, nothing more</h2>
+      </div>
+      <div class="features">
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M14 7l3 3"/></svg><h3 data-i="f1.t">Real pen feel</h3><p data-i="f1.p">Pressure-sensitive pen, highlighter, eraser and laser pointer.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3 data-i="f2.t">Over any app</h3><p data-i="f2.p">Floats above full-screen slideshows without stealing focus.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M14 20c.3-2 1.6-3.5 3.5-3.5S21 18 21 20"/></svg><h3 data-i="f3.t">Draw together</h3><p data-i="f3.p">Several devices at once, each with its own color. Late joiners see everything.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><h3 data-i="f4.t">Your slides as pages</h3><p data-i="f4.p">Drop in slide images and annotate them page by page.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3 data-i="f5.t">Private by design</h3><p data-i="f5.p">Runs on your local network. No account, no cloud, no tracking.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><h3 data-i="f6.t">Export</h3><p data-i="f6.p">Save any page as a PNG to share after class.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3 data-i="f7.t">English & Vietnamese</h3><p data-i="f7.p">Follows your device language, switchable any time.</p></div>
+        <div class="feature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><h3 data-i="f8.t">Update alerts</h3><p data-i="f8.p">Anypen tells you when a new version is out.</p></div>
+      </div>
+      <div class="keys" aria-label="Hotkeys">
+        <div class="key"><span class="kbd">⌃⌥B</span><p data-i="k1">Toggle the whiteboard</p></div>
+        <div class="key"><span class="kbd">⌃⌥S</span><p data-i="k2">Draw over slides</p></div>
+        <div class="key"><span class="kbd">⌃⌥C</span><p data-i="k3">Clear visible ink</p></div>
+        <div class="key"><span class="kbd">Esc</span><p data-i="k4">Hide the overlay</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i="d.eyebrow">Download</p>
+        <h2 data-i="d.title">Get Anypen for your computer</h2>
+        <p data-i="d.sub">Install it on the computer connected to the projector. Drawing devices only need a browser.</p>
+      </div>
+      <div class="dl">
+        <div class="os" data-os="mac"><h3>macOS</h3><div class="files" id="files-mac"></div></div>
+        <div class="os" data-os="win"><h3>Windows</h3><div class="files" id="files-win"></div></div>
+        <div class="os" data-os="linux"><h3>Linux</h3><div class="files" id="files-linux"></div></div>
+      </div>
+      <p class="rel" id="relInfo"></p>
+
+      <div class="install-note">
+        <details id="gatekeeper">
+          <summary data-i="g.title">macOS says “Anypen can’t be opened”</summary>
+          <div class="body">
+            <p data-i="g.intro">Anypen is not notarized by Apple yet, so macOS blocks it the first time. Do this once:</p>
+            <p><b data-i="g.a">macOS 15 Sequoia and later</b></p>
+            <ol>
+              <li data-i="g.a1">Open Anypen once and click Done on the warning.</li>
+              <li data-i="g.a2">Open System Settings → Privacy & Security.</li>
+              <li data-i="g.a3">Scroll down to the message about Anypen and click Open Anyway, then confirm.</li>
+            </ol>
+            <p><b data-i="g.b">macOS 14 Sonoma and earlier</b></p>
+            <ol><li data-i="g.b1">In Applications, right-click Anypen, choose Open, then click Open.</li></ol>
+            <p><b data-i="g.c">Or in Terminal</b></p>
+            <span class="code">xattr -dr com.apple.quarantine /Applications/Anypen.app</span>
+          </div>
+        </details>
+        <details>
+          <summary data-i="w.title">Windows shows “Windows protected your PC”</summary>
+          <div class="body"><p data-i="w.p">Click More info, then Run anyway. This appears because the installer is not code-signed yet.</p></div>
+        </details>
+        <details>
+          <summary data-i="l.title">Running the Linux AppImage</summary>
+          <div class="body"><span class="code">chmod +x anypen_*.AppImage &amp;&amp; ./anypen_*.AppImage</span></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2 data-i="q.title">Questions</h2></div>
+      <details><summary data-i="q1.q">Does it need the internet?</summary><div class="body"><p data-i="q1.a">No. The computer and drawing devices only need to be on the same Wi‑Fi. The internet is only used to check for updates.</p></div></details>
+      <details><summary data-i="q2.q">Which devices can draw?</summary><div class="body"><p data-i="q2.a">Anything with a modern browser: iPad, iPhone, Android tablets and phones, Windows touch laptops, Chromebooks, or another computer with a pen tablet.</p></div></details>
+      <details><summary data-i="q3.q">Does it work with PowerPoint and Keynote?</summary><div class="body"><p data-i="q3.a">Yes. Slide mode draws over whatever is on screen, so it works with PowerPoint, Keynote, Google Slides, Canva, PDFs, browsers and videos.</p></div></details>
+      <details><summary data-i="q4.q">Is my drawing uploaded anywhere?</summary><div class="body"><p data-i="q4.a">No. Rooms live on your computer and disappear when you quit Anypen. Export a page as PNG if you want to keep it.</p></div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span data-i="foot.by">Made by</span> <a href="https://github.com/ducnm9">ducnm9</a> · © 2026</span>
+    <div class="links">
+      <a href="https://github.com/ducnm9/anypen">GitHub</a>
+      <a href="https://github.com/ducnm9/anypen/releases" data-i="foot.rel">Releases</a>
+      <a href="https://github.com/ducnm9/anypen/issues/new/choose" data-i="foot.issue">Report an issue</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- Language ----------
+const VI = {
+  'nav.how': 'Cách hoạt động', 'nav.features': 'Tính năng', 'nav.download': 'Tải về', 'nav.get': 'Tải về',
+  'hero.eyebrow': 'Bảng vẽ tương tác cho mọi thiết bị',
+  'hero.lead': 'Vẽ từ iPad, máy tính bảng hay điện thoại, đè lên bất cứ thứ gì trên màn hình: slide, trình duyệt, video. Thiết bị vẽ không cần cài app, chỉ cần quét mã QR.',
+  'hero.dl': 'Tải về', 'hero.gh': 'Xem trên GitHub',
+  'hero.note': 'Miễn phí · macOS, Windows, Linux · Chạy trong mạng Wi‑Fi nội bộ, không cần tài khoản',
+  'why.eyebrow': 'Vì sao có Anypen', 'why.title': 'Dành cho những lúc slide là chưa đủ', 'why.sub': 'Người trình bày, giáo viên và trainer đều gặp những chuyện này.',
+  'p1.q': 'Muốn khoanh một chỗ trên slide, nhưng vẽ bằng chuột rất xấu và mất nhịp.',
+  'p1.a': 'Chế độ Slide phủ một lớp mực trong suốt lên PowerPoint, Keynote, Canva, trình duyệt hay video. Vẽ bằng bút thật.',
+  'p2.q': 'Slide không đủ chỗ để giải thích cho kỹ.',
+  'p2.a': 'Chế độ Bảng phủ bảng trắng lên màn hình chỉ bằng một phím. Bấm lại là về đúng slide.',
+  'p3.q': 'Bảng tương tác đắt đỏ, còn Sidecar chỉ dùng được với Mac và iPad.',
+  'p3.a': 'Thiết bị nào có trình duyệt cũng thành bút: iPad, máy tính bảng Android, điện thoại, laptop cảm ứng Windows.',
+  'p4.q': 'Tạo tài khoản, cài driver, cài app mất cả mười phút đầu buổi.',
+  'p4.a': 'Một mã QR. Không đăng ký, không cài gì trên thiết bị vẽ, không có dữ liệu nào rời mạng nội bộ.',
+  'how.eyebrow': 'Cách hoạt động', 'how.title': 'Vẽ được trong chưa đầy một phút',
+  's1.t': 'Mở Anypen trên máy tính', 's1.p': 'Studio hiện mã QR và tự chọn máy chiếu hoặc màn hình phụ cho lớp phủ.',
+  's2.t': 'Quét bằng bất kỳ thiết bị nào', 's2.p': 'Camera mở bảng vẽ ngay trong trình duyệt. Lực nhấn của Apple Pencil và S Pen dùng được luôn.',
+  's3.t': 'Trình bày và vẽ', 's3.p': 'Chuyển giữa Bảng và Slide bằng phím nóng hoặc ngay trên Pad. Nét vẽ hiện tức thì cho mọi người.',
+  'modes.eyebrow': 'Hai chế độ', 'modes.title': 'Một bảng trắng và một cây bút cho slide', 'modes.sub': 'Mỗi chế độ giữ nét vẽ riêng, chuyển qua lại không mất gì.',
+  'm1.t': 'Bảng', 'm1.p': 'Bảng trắng phủ màn hình: trắng, bảng đen, ô vuông, dòng kẻ hoặc chấm, bao nhiêu trang cũng được.',
+  'm2.t': 'Slide', 'm2.p': 'Lớp trong suốt nằm trên mọi thứ trên màn hình. Chuột bấm xuyên qua, nên vẫn điều khiển slide bình thường.',
+  'f.eyebrow': 'Tính năng', 'f.title': 'Đủ những gì người trình bày cần, không thừa',
+  'f1.t': 'Cảm giác bút thật', 'f1.p': 'Bút nhận lực nhấn, bút dạ quang, tẩy và bút laser.',
+  'f2.t': 'Trên mọi ứng dụng', 'f2.p': 'Nằm trên cả slide toàn màn hình mà không giành mất bàn phím.',
+  'f3.t': 'Cùng vẽ', 'f3.p': 'Nhiều thiết bị cùng lúc, mỗi người một màu. Ai vào sau vẫn thấy đủ.',
+  'f4.t': 'Slide thành trang', 'f4.p': 'Kéo ảnh slide vào và vẽ lên từng trang.',
+  'f5.t': 'Riêng tư', 'f5.p': 'Chạy trong mạng nội bộ. Không tài khoản, không cloud, không theo dõi.',
+  'f6.t': 'Xuất ảnh', 'f6.p': 'Lưu bất kỳ trang nào ra PNG để gửi sau buổi học.',
+  'f7.t': 'Tiếng Anh & tiếng Việt', 'f7.p': 'Theo ngôn ngữ của máy, đổi được bất cứ lúc nào.',
+  'f8.t': 'Báo cập nhật', 'f8.p': 'Anypen báo cho bạn khi có phiên bản mới.',
+  'k1': 'Bật/tắt bảng trắng', 'k2': 'Vẽ đè lên slide', 'k3': 'Xoá nét đang hiện', 'k4': 'Ẩn lớp phủ',
+  'd.eyebrow': 'Tải về', 'd.title': 'Cài Anypen cho máy tính của bạn', 'd.sub': 'Cài trên máy tính nối với máy chiếu. Thiết bị vẽ chỉ cần trình duyệt.',
+  'g.title': 'macOS báo "Không thể mở Anypen"', 'g.intro': 'Anypen chưa được Apple công chứng, nên lần đầu macOS sẽ chặn. Làm một lần như sau:',
+  'g.a': 'macOS 15 Sequoia trở lên', 'g.a1': 'Mở Anypen một lần, bấm Xong ở cảnh báo.', 'g.a2': 'Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật.',
+  'g.a3': 'Kéo xuống dòng thông báo về Anypen, bấm Vẫn mở rồi xác nhận.',
+  'g.b': 'macOS 14 Sonoma trở xuống', 'g.b1': 'Trong thư mục Ứng dụng, chuột phải vào Anypen, chọn Mở, rồi bấm Mở.', 'g.c': 'Hoặc dùng Terminal',
+  'w.title': 'Windows báo "Windows đã bảo vệ PC của bạn"', 'w.p': 'Bấm Thông tin thêm, rồi Vẫn chạy. Cảnh báo này xuất hiện vì bộ cài chưa được ký số.',
+  'l.title': 'Chạy bản AppImage trên Linux',
+  'q.title': 'Câu hỏi thường gặp',
+  'q1.q': 'Có cần Internet không?', 'q1.a': 'Không. Máy tính và thiết bị vẽ chỉ cần chung một mạng Wi‑Fi. Internet chỉ dùng để kiểm tra cập nhật.',
+  'q2.q': 'Những thiết bị nào vẽ được?', 'q2.a': 'Mọi thiết bị có trình duyệt hiện đại: iPad, iPhone, máy tính bảng và điện thoại Android, laptop cảm ứng Windows, Chromebook, hoặc máy tính khác có bảng vẽ.',
+  'q3.q': 'Có dùng được với PowerPoint và Keynote không?', 'q3.a': 'Có. Chế độ Slide vẽ đè lên mọi thứ trên màn hình, nên dùng được với PowerPoint, Keynote, Google Slides, Canva, PDF, trình duyệt và video.',
+  'q4.q': 'Nét vẽ có bị tải lên đâu không?', 'q4.a': 'Không. Phòng vẽ nằm trên máy của bạn và mất khi thoát Anypen. Muốn giữ lại thì xuất trang ra PNG.',
+  'foot.by': 'Tạo bởi', 'foot.rel': 'Các bản phát hành', 'foot.issue': 'Báo lỗi',
+  // dynamic
+  'dl.for': 'Tải cho {os}', 'dl.page': 'Xem tất cả bản tải', 'dl.none': 'Chưa có bản phát hành. Theo dõi repo trên GitHub để biết khi có bản đầu tiên.',
+  'dl.latest': 'Bản mới nhất: {v} · {date} · {notes}', 'dl.notes': 'ghi chú phát hành', 'dl.err': 'Không tải được danh sách bản phát hành. {link}',
+};
+const EN = {
+  'dl.for': 'Download for {os}', 'dl.page': 'See all downloads', 'dl.none': 'No release yet. Watch the repository on GitHub to hear about the first one.',
+  'dl.latest': 'Latest: {v} · {date} · {notes}', 'dl.notes': 'release notes', 'dl.err': 'Could not load the release list. {link}',
+};
+const q = new URLSearchParams(location.search).get('lang');
+let lang = q === 'vi' || q === 'en' ? q : (localStorage.getItem('anypen.site.lang') || ((navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en'));
+const originals = new Map();
+const T = (k, vars) => {
+  let s = (lang === 'vi' ? VI[k] : EN[k]) ?? originals.get(k) ?? k;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '');
+  return s;
+};
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-i]')) {
+    const k = el.dataset.i;
+    if (!originals.has(k)) originals.set(k, el.textContent);
+    el.textContent = lang === 'vi' && VI[k] ? VI[k] : originals.get(k);
+  }
+  document.getElementById('langBtn').textContent = lang === 'vi' ? 'EN' : 'VI';
+  document.getElementById('langBtn').setAttribute('aria-label', lang === 'vi' ? 'Switch to English' : 'Chuyển sang tiếng Việt');
+  renderDownloads();
+}
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'vi' ? 'en' : 'vi';
+  localStorage.setItem('anypen.site.lang', lang);
+  applyLang();
+});
+
+// ---------- Downloads from the latest GitHub release ----------
+const REPO = 'ducnm9/anypen';
+const RELEASES = `https://github.com/${REPO}/releases`;
+const ua = navigator.userAgent;
+const myOS = /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : null;
+const OS_NAME = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
+const KINDS = [
+  { os: 'mac', test: /aarch64\.dmg$/i, label: 'Apple Silicon (.dmg)' },
+  { os: 'mac', test: /x64\.dmg$/i, label: 'Intel (.dmg)' },
+  { os: 'win', test: /setup\.exe$/i, label: 'Installer (.exe)' },
+  { os: 'win', test: /\.msi$/i, label: 'MSI (.msi)' },
+  { os: 'linux', test: /\.AppImage$/i, label: 'AppImage' },
+  { os: 'linux', test: /\.deb$/i, label: 'Debian / Ubuntu (.deb)' },
+  { os: 'linux', test: /\.rpm$/i, label: 'Fedora / RHEL (.rpm)' },
+];
+let release, releaseState = 'loading';
+const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function renderDownloads() {
+  for (const os of ['mac', 'win', 'linux']) {
+    const box = document.getElementById(`files-${os}`);
+    const assets = release ? KINDS.filter((k) => k.os === os).map((k) => ({ k, a: release.assets.find((a) => k.test.test(a.name)) })).filter((x) => x.a) : [];
+    box.innerHTML = assets.length
+      ? assets.map(({ k, a }) => `<a class="btn ${os === myOS ? 'primary' : ''}" href="${esc(a.browser_download_url)}"><span>${esc(k.label)}</span><small>${mb(a.size)}</small></a>`).join('')
+      : `<a class="btn" href="${RELEASES}">${esc(T('dl.page'))}</a>`;
+    box.closest('.os').classList.toggle('current', os === myOS);
+  }
+  const info = document.getElementById('relInfo');
+  if (releaseState === 'ok') {
+    const date = new Date(release.published_at).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    info.innerHTML = esc(T('dl.latest', { v: release.tag_name, date, notes: '§' })).replace('§', `<a href="${esc(release.html_url)}">${esc(T('dl.notes'))}</a>`);
+  } else if (releaseState === 'none') info.textContent = T('dl.none');
+  else if (releaseState === 'error') info.innerHTML = esc(T('dl.err', { link: '§' })).replace('§', `<a href="${RELEASES}">GitHub Releases</a>`);
+  else info.textContent = '';
+  // Hero button points straight at the right file when we know the OS
+  const heroText = document.getElementById('heroDlText');
+  if (myOS) heroText.textContent = T('dl.for', { os: OS_NAME[myOS] });
+  const mine = release && KINDS.filter((k) => k.os === myOS).map((k) => release.assets.find((a) => k.test.test(a.name))).find(Boolean);
+  document.getElementById('heroDl').href = mine ? mine.browser_download_url : '#download';
+}
+
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+  .then((r) => { if (r.status === 404) { releaseState = 'none'; return null; } if (!r.ok) throw new Error(); return r.json(); })
+  .then((rel) => { if (rel) { release = rel; releaseState = 'ok'; } })
+  .catch(() => { releaseState = 'error'; })
+  .finally(renderDownloads);
+
+if (myOS === 'mac') document.getElementById('gatekeeper').open = true;
+
+// Respect reduced motion for the demo video
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
+
+applyLang();
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - **Renamed the project from Tavora to Anypen** (the old name was already used by other apps), with a new logo. App identifier is now `app.anypen.desktop`; the repository is `ducnm9/anypen`.
 
 ### Added
+- Landing page at https://ducnm9.github.io/anypen/ (English/Vietnamese, OS-aware download buttons from the latest release, install help), deployed by a GitHub Pages workflow; linked from the README and the About dialog.
 - English and Vietnamese UI, chosen from the device language, with an `EN` / `VI` switch and `?lang=` links.
 - `?name=` link parameter to skip the name prompt on pads.
 - English README with screenshots, demo video and install notes for macOS Gatekeeper and Windows SmartScreen; Vietnamese README in `README.vi.md`.

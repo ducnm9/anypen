@@ -1,19 +1,30 @@
 # Changelog
 
-Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [SemVer](https://semver.org/lang/vi/).
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+### Added
+- English and Vietnamese UI, chosen from the device language, with an `EN` / `VI` switch and `?lang=` links.
+- `?name=` link parameter to skip the name prompt on pads.
+- English README with screenshots, demo video and install notes for macOS Gatekeeper and Windows SmartScreen; Vietnamese README in `README.vi.md`.
+- `npm run demo` (`scripts/record-demo.mjs`) to regenerate screenshots and the demo video with headless Chrome.
+
+### Fixed
+- Board/Slide buttons lost their icons on the pad.
+- The image drop zone in Studio rendered with a broken border.
 
 ## [0.2.0] - 2026-12-28
 ### Added
-- App desktop dựng trên Tauri 2.13; máy chủ viết lại bằng Rust (axum + WebSocket).
-- Lớp phủ trong suốt nằm trên mọi cửa sổ, chuột bấm xuyên qua, tự chọn màn hình phụ.
-- Chế độ **Bảng** và **Slide** với nét vẽ lưu riêng; phím nóng `⌃⌥B`, `⌃⌥S`, `⌃⌥C`, `Esc`.
-- Nút Bảng/Slide trên thanh công cụ của Pad và Studio; chọn màn hình hiển thị lớp phủ trong Studio.
-- CI (fmt, clippy, test trên macOS/Windows/Linux) và workflow phát hành theo tag.
+- Desktop app built on Tauri 2.13; the server was rewritten in Rust (axum + WebSocket).
+- Transparent, click-through overlay above every window, placed on the external display by default.
+- **Board** and **Slide** modes with separate ink; global hotkeys `⌃⌥B`, `⌃⌥S`, `⌃⌥C`, `Esc`.
+- Board/Slide buttons on the pad and in Studio; display picker for the overlay.
+- CI (fmt, clippy, tests on macOS/Windows/Linux) and a tag-based release workflow.
 
 ### Removed
-- Máy chủ Node.js (`server.js`), thay bằng máy chủ Rust.
+- The Node.js server (`server.js`), replaced by the Rust server.
 
 ## [0.1.0] - 2026-12-28
 ### Added
-- Bảng vẽ đa thiết bị trên web: Studio, Pad, Display; kết nối bằng mã QR.
-- Bút nhận lực nhấn, bút dạ quang, tẩy, laser, hoàn tác/làm lại, nhiều trang, nền trang, tải ảnh slide, xuất PNG.
+- Multi-device web whiteboard: Studio, Pad and Display, joined with a QR code.
+- Pressure-sensitive pen, highlighter, eraser, laser, undo/redo, pages, page backgrounds, slide image upload, PNG export.

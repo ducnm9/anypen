@@ -42,6 +42,7 @@
 </div>
 
 <script type="module">
+import { t, langSwitch } from '/js/i18n.js';
 import { Board } from '/js/board.js';
 import { Link, bindBoard, deviceName } from '/js/net.js';
 import { buildToolbar, ICON, toaster } from '/js/ui.js';
@@ -59,6 +60,7 @@ function start(name) {
     extras: (el) => {
       el.innerHTML = `<span class="pill" id="status" data-s="connecting" title="Trạng thái kết nối">${room}</span>`
         + (document.fullscreenEnabled ? `<button class="tb-btn" id="fs" title="Toàn màn hình" aria-label="Toàn màn hình">${ICON.expand}</button>` : '');
+      el.appendChild(langSwitch());
       el.querySelector('#fs')?.addEventListener('click', () => {
         document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
       });
@@ -74,15 +76,18 @@ function start(name) {
     if (s === 'online') $('offline').hidden = true;
     else if (s === 'error') {
       $('offTitle').textContent = 'Không tìm thấy phòng';
-      $('offText').textContent = `Phòng ${room} không còn tồn tại. Có thể máy chủ đã khởi động lại. Hãy quét lại mã QR trên Studio.`;
+      $('offText').textContent = t('Phòng {room} không còn tồn tại. Có thể máy chủ đã khởi động lại. Hãy quét lại mã QR trên Studio.', { room });
       $('offHome').hidden = false;
       $('offline').hidden = false;
     } else offTimer = setTimeout(() => { $('offline').hidden = false; }, 2500);
   });
-  link.on('welcome', () => toast(`Đã kết nối phòng ${room}`));
+  link.on('welcome', () => toast(t('Đã kết nối phòng {room}', { room })));
 }
 
 // Ask for a name once per device, then remember it.
+// ?name= skips the name prompt (kiosks, pre-named QR codes).
+const named = new URLSearchParams(location.search).get('name');
+if (named) localStorage.setItem('tavora.name', named.slice(0, 40));
 const saved = localStorage.getItem('tavora.name');
 if (saved) start(saved);
 else {

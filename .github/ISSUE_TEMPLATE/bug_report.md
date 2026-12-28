@@ -1,21 +1,21 @@
 ---
-name: Báo lỗi
-about: Có gì đó không chạy đúng
+name: Bug report
+about: Something does not work as expected
 labels: bug
 ---
 
-**Chuyện gì xảy ra**
+**What happened**
 
-**Các bước để tái hiện**
+**Steps to reproduce**
 1.
 2.
 
-**Kết quả mong muốn**
+**What you expected**
 
-**Môi trường**
-- Máy chạy app desktop (hệ điều hành, phiên bản):
-- Thiết bị vẽ (iPad / Android / điện thoại…, trình duyệt):
-- Phần mềm trình chiếu (Keynote, PowerPoint…), có chiếu toàn màn hình không:
-- Phiên bản Tavora:
+**Environment**
+- Computer running the desktop app (OS and version):
+- Drawing device (iPad / Android / phone…, and browser):
+- Presentation app (Keynote, PowerPoint…), and whether it was full screen:
+- Tavora version:
 
-**Ảnh chụp / video** (nếu có)
+**Screenshots or video** (if any)

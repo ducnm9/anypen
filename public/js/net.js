@@ -1,16 +1,17 @@
 // Connection to the Tavora server, with automatic reconnect and full resync.
+import { t } from './i18n.js';
 
 export function deviceName() {
   const ua = navigator.userAgent;
   const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
   if (/iPad/.test(ua) || touchMac) return 'iPad';
   if (/iPhone/.test(ua)) return 'iPhone';
-  if (/Android/.test(ua)) return /Mobile/.test(ua) ? 'Điện thoại Android' : 'Máy tính bảng Android';
-  if (/Windows/.test(ua)) return navigator.maxTouchPoints > 1 ? 'Windows cảm ứng' : 'Máy tính Windows';
+  if (/Android/.test(ua)) return t(/Mobile/.test(ua) ? 'Điện thoại Android' : 'Máy tính bảng Android');
+  if (/Windows/.test(ua)) return t(navigator.maxTouchPoints > 1 ? 'Windows cảm ứng' : 'Máy tính Windows');
   if (/CrOS/.test(ua)) return 'Chromebook';
   if (/Macintosh/.test(ua)) return 'Mac';
   if (/Linux/.test(ua)) return 'Linux';
-  return 'Thiết bị';
+  return t('Thiết bị');
 }
 
 export class Link {

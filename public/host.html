@@ -109,6 +109,7 @@
 </div>
 
 <script type="module">
+import { t, langSwitch } from '/js/i18n.js';
 import { Board } from '/js/board.js';
 import { Link, bindBoard } from '/js/net.js';
 import { buildToolbar, ICON, LOGO, toaster, deviceIcon } from '/js/ui.js';
@@ -121,6 +122,7 @@ const toast = toaster();
 $('logo').innerHTML = LOGO;
 $('roomCode').textContent = room;
 $('openDisplay').innerHTML = `${ICON.monitor}<span>Mở màn hình trình chiếu</span>`;
+$('openDisplay').before(langSwitch());
 for (const b of document.querySelectorAll('[data-copy]')) b.innerHTML = ICON.copy;
 
 // ----- Links & QR -----
@@ -142,8 +144,8 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-copy]');
   if (!b) return;
   const v = $(b.dataset.copy).value;
-  try { await navigator.clipboard.writeText(v); toast('Đã sao chép link'); }
-  catch { $(b.dataset.copy).select(); toast('Nhấn Ctrl/⌘ C để sao chép'); }
+  try { await navigator.clipboard.writeText(v); toast(t('Đã sao chép link')); }
+  catch { $(b.dataset.copy).select(); toast(t('Nhấn Ctrl/⌘ C để sao chép')); }
 });
 
 $('openDisplay').addEventListener('click', () => {
@@ -169,7 +171,7 @@ const tb = buildToolbar($('toolbar'), board, link, {
 const MODE_TEXT = { off: 'Lớp phủ: tắt', slide: 'Lớp phủ: Slide', board: 'Lớp phủ: Bảng' };
 function renderSide() {
   if (isApp) {
-    $('modeChip').textContent = MODE_TEXT[board.mode] || MODE_TEXT.off;
+    $('modeChip').textContent = t(MODE_TEXT[board.mode] || MODE_TEXT.off);
     $('modeChip').dataset.mode = board.mode;
     for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', b.dataset.set === board.mode);
   }
@@ -179,7 +181,7 @@ function renderSide() {
   for (const b of $('bgOpts').querySelectorAll('[data-bg]')) b.setAttribute('aria-checked', b.dataset.bg === bg);
   const boardPages = board.pages.filter((p) => p.id !== 'slide');
   $('pages').innerHTML = boardPages.map((p, i) =>
-    `<button data-goto="${i}" aria-current="${!onSlide && i === board.pageIndex}" aria-label="Trang ${i + 1}">${i + 1}</button>`).join('');
+    `<button data-goto="${i}" aria-current="${!onSlide && i === board.pageIndex}" aria-label="${t('Trang {n}', { n: i + 1 })}">${i + 1}</button>`).join('');
   $('delPage').disabled = onSlide || boardPages.length < 2;
   tb.refresh();
 }
@@ -195,20 +197,20 @@ bindBoard(board, link, {
     const others = list.filter((p) => p.id !== link.you && p.role !== 'overlay');
     $('peerCount').textContent = others.length ? `· ${others.length}` : '';
     $('peers').innerHTML = others.length
-      ? others.map((p) => `<li>${deviceIcon(p)}<span class="meta"><b>${esc(p.name)}</b><span>${({ display: 'Trình chiếu', overlay: 'Lớp phủ', host: 'Studio' })[p.role] || 'Bảng vẽ'} · ${esc(p.device)}</span></span><span class="dot" style="background:${p.color};margin-left:auto"></span></li>`).join('')
+      ? others.map((p) => `<li>${deviceIcon(p)}<span class="meta"><b>${esc(p.name)}</b><span>${t(({ display: 'Trình chiếu', overlay: 'Lớp phủ', host: 'Studio' })[p.role] || 'Bảng vẽ')} · ${esc(p.device)}</span></span><span class="dot" style="background:${p.color};margin-left:auto"></span></li>`).join('')
       : `<li class="peer-empty" style="display:block">Chưa có thiết bị nào. Quét mã QR ở trên để bắt đầu.</li>`;
   },
 });
 
 const statusText = { online: 'Đã kết nối', connecting: 'Đang kết nối', offline: 'Mất kết nối, đang thử lại', error: 'Phòng không tồn tại' };
-link.on('status', (s) => { $('status').dataset.s = s; $('status').textContent = statusText[s]; });
+link.on('status', (s) => { $('status').dataset.s = s; $('status').textContent = t(statusText[s]); });
 link.on('error', (m) => {
-  if (m.error === 'room_not_found') { toast('Phòng đã hết hạn. Đang tạo phòng mới…'); setTimeout(() => location.href = '/', 1500); }
+  if (m.error === 'room_not_found') { toast(t('Phòng đã hết hạn. Đang tạo phòng mới…')); setTimeout(() => location.href = '/', 1500); }
 });
 link.on('peers', (m) => {
   const prev = window.__peerIds || new Set();
   const now = new Set(m.peers.map((p) => p.id));
-  for (const p of m.peers) if (!prev.has(p.id) && p.id !== link.you && prev.size) toast(`${p.name} đã kết nối`);
+  for (const p of m.peers) if (!prev.has(p.id) && p.id !== link.you && prev.size) toast(t('{name} đã kết nối', { name: p.name }));
   window.__peerIds = now;
 });
 link.on('welcome', (m) => { window.__peerIds = new Set(m.peers.map((p) => p.id)); });
@@ -233,7 +235,7 @@ if (isApp) {
     try {
       const { displays } = await (await fetch('/api/app/displays')).json();
       $('displaySel').innerHTML = displays.map((d) =>
-        `<option value="${d.index}" ${d.selected ? 'selected' : ''}>${esc(d.name)} · ${d.width}×${d.height}</option>`).join('');
+        `<option value="${d.index}" ${d.selected ? 'selected' : ''}>${esc(d.primary ? t('Màn hình chính') : t('Màn hình phụ {n}', { n: displays.filter((x) => !x.primary).indexOf(d) + 1 }))} · ${d.width}×${d.height}</option>`).join('');
     } catch {}
   };
   $('displaySel').addEventListener('change', async (e) => {
@@ -249,18 +251,18 @@ $('pages').addEventListener('click', (e) => {
   if (b) link.send({ t: 'page', action: 'goto', index: +b.dataset.goto });
 });
 $('delPage').addEventListener('click', () => {
-  if (confirm(`Xoá trang ${board.pageIndex + 1} cùng mọi nét vẽ trên đó? Không hoàn tác được.`)) link.send({ t: 'page', action: 'delete' });
+  if (confirm(t('Xoá trang {n} cùng mọi nét vẽ trên đó? Không hoàn tác được.', { n: board.pageIndex + 1 }))) link.send({ t: 'page', action: 'delete' });
 });
 
 // ----- Image upload -----
 async function upload(files) {
   const imgs = [...files].filter((f) => f.type.startsWith('image/'));
-  if (!imgs.length) { toast('Chỉ nhận file ảnh (PNG, JPG, WebP, GIF, SVG)'); return; }
-  toast(imgs.length > 1 ? `Đang tải ${imgs.length} ảnh…` : 'Đang tải ảnh…');
+  if (!imgs.length) { toast(t('Chỉ nhận file ảnh (PNG, JPG, WebP, GIF, SVG)')); return; }
+  toast(imgs.length > 1 ? t('Đang tải {n} ảnh…', { n: imgs.length }) : t('Đang tải ảnh…'));
   let first = true;
   for (const f of imgs) {
     const r = await fetch(`/api/rooms/${room}/media`, { method: 'POST', headers: { 'Content-Type': f.type }, body: f });
-    if (!r.ok) { toast(r.status === 413 ? `${f.name} lớn hơn 20 MB` : `Không tải được ${f.name}`); continue; }
+    if (!r.ok) { toast(t(r.status === 413 ? '{name} lớn hơn 20 MB' : 'Không tải được {name}', { name: f.name })); continue; }
     const { url } = await r.json();
     const pageEmpty = !board.page.strokes.length && board.page.bg.type !== 'image';
     if (!(first && pageEmpty)) link.send({ t: 'page', action: 'add' });

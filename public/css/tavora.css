@@ -157,7 +157,7 @@ a:hover { text-decoration: underline; }
 .bg-opt.o-lines { background-color: #fff; background-image: linear-gradient(#dde1e8 1px, transparent 1px); background-size: 100% 8px; }
 .bg-opt.o-dots { background-color: #fff; background-image: radial-gradient(#c3c9d2 1px, transparent 1.3px); background-size: 8px 8px; }
 .bg-opt.o-image { background: var(--panel-2); color: var(--muted); display: grid; place-items: center; }
-.drop { border: 1px dashed #3a3f4b; border-radius: 10px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px; transition: border-color .15s, background .15s; }
+.drop { display: block; cursor: pointer; border: 1px dashed #3a3f4b; border-radius: 10px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px; transition: border-color .15s, background .15s; }
 .drop.over { border-color: var(--accent); background: rgba(255,106,61,.06); color: var(--text); }
 .drop b { color: var(--text); }
 .pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -179,6 +179,7 @@ a:hover { text-decoration: underline; }
 .pad .tv-board { padding: 4px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
 .pad .tb-btn { width: 44px; height: 44px; }
 .pad .tb-swatch { width: 30px; height: 30px; }
+.pad .tb-mode { width: auto; padding: 0 12px; }
 .pad-status { position: absolute; top: 8px; right: 8px; z-index: 2; }
 
 .overlay { position: fixed; inset: 0; background: rgba(8,9,12,.86); display: grid; place-items: center; z-index: 50; padding: 24px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -214,6 +215,8 @@ a:hover { text-decoration: underline; }
 
 .tb-mode { width: auto; padding: 0 10px; gap: 6px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; }
 .tb-mode span { white-space: nowrap; }
+html[lang="en"] .pad .tv-bg.bg-transparent::after, html[lang="en"] .studio .tv-bg.bg-transparent::after { content: "Drawing over slides"; }
+.lang-switch { font-family: var(--mono); letter-spacing: .06em; min-width: 40px; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .seg button { height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; }
 .seg button:hover { color: var(--text); }

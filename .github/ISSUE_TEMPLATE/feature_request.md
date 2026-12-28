@@ -1,12 +1,12 @@
 ---
-name: Đề xuất tính năng
-about: Một ý tưởng giúp Tavora tốt hơn
+name: Feature request
+about: An idea to make Tavora better
 labels: enhancement
 ---
 
-**Nỗi đau / vấn đề gặp phải**
-Bạn đang làm gì thì gặp khó?
+**The problem**
+What were you trying to do when it got hard?
 
-**Giải pháp mong muốn**
+**What you would like**
 
-**Cách khác đã thử**
+**Alternatives you tried**

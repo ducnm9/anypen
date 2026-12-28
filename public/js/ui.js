@@ -1,4 +1,5 @@
 // Shared UI: icons and the drawing toolbar used by the pad and the studio.
+import { t } from './i18n.js';
 
 const svg = (d, extra = '') =>
   `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
@@ -38,8 +39,8 @@ export const TOOL_LABEL = { pen: 'Bút', highlighter: 'Bút dạ quang', eraser:
 export function deviceIcon(peer) {
   if (peer.role === 'display') return ICON.monitor;
   const d = (peer.device || '').toLowerCase();
-  if (d.includes('iphone') || d.includes('điện thoại')) return ICON.phone;
-  if (d.includes('ipad') || d.includes('bảng')) return ICON.tablet;
+  if (d.includes('iphone') || d.includes('điện thoại') || d.includes('phone')) return ICON.phone;
+  if (d.includes('ipad') || d.includes('bảng') || d.includes('tablet')) return ICON.tablet;
   return ICON.laptop;
 }
 
@@ -67,7 +68,7 @@ export function buildToolbar(el, board, link, opts = {}) {
     <div class="tb-group tb-colors" role="radiogroup" aria-label="Màu"></div>
     <span class="tb-sep"></span>
     <div class="tb-group tb-sizes" role="radiogroup" aria-label="Cỡ nét">
-      ${[0, 1, 2, 3, 4].map((i) => `<button class="tb-btn tb-size" data-size="${i}" role="radio" aria-label="Cỡ ${i + 1}" title="Cỡ ${i + 1}"><i style="--d:${[4, 7, 10, 14, 19][i]}px"></i></button>`).join('')}
+      ${[0, 1, 2, 3, 4].map((i) => `<button class="tb-btn tb-size" data-size="${i}" role="radio" aria-label="${t('Cỡ {n}', { n: i + 1 })}" title="${t('Cỡ {n}', { n: i + 1 })}"><i style="--d:${[4, 7, 10, 14, 19][i]}px"></i></button>`).join('')}
     </div>
     <span class="tb-sep"></span>
     <div class="tb-group">
@@ -97,7 +98,7 @@ export function buildToolbar(el, board, link, opts = {}) {
 
   function renderColors() {
     const p = palette();
-    colorsEl.innerHTML = p.map((c, i) => `<button class="tb-swatch" data-color="${c}" role="radio" aria-label="Màu ${i + 1}" title="${c}" style="--c:${c}"></button>`).join('');
+    colorsEl.innerHTML = p.map((c, i) => `<button class="tb-swatch" data-color="${c}" role="radio" aria-label="${t('Màu {n}', { n: i + 1 })}" title="${c}" style="--c:${c}"></button>`).join('');
   }
 
   function sync() {
@@ -150,7 +151,7 @@ export function buildToolbar(el, board, link, opts = {}) {
       else if (a === 'prev' || a === 'next' || a === 'add') link.send({ t: 'page', action: a });
       else if (a === 'penonly') {
         board.penOnly = !board.penOnly;
-        opts.toast?.(board.penOnly ? 'Chỉ vẽ bằng bút: chạm tay sẽ bị bỏ qua' : 'Vẽ bằng ngón tay đã bật lại');
+        opts.toast?.(t(board.penOnly ? 'Chỉ vẽ bằng bút: chạm tay sẽ bị bỏ qua' : 'Vẽ bằng ngón tay đã bật lại'));
       }
     }
     persist();

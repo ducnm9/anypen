@@ -13,7 +13,7 @@
 <div class="landing">
   <header>
     <span id="logo"></span>
-    <span class="pill" id="lan" data-s="online">Mạng nội bộ</span>
+    <span class="row" style="align-items:center"><span class="pill" id="lan" data-s="online">Mạng nội bộ</span></span>
   </header>
 
   <section class="hero">
@@ -77,8 +77,10 @@
 </div>
 
 <script type="module">
+import { t, langSwitch } from '/js/i18n.js';
 import { LOGO } from '/js/ui.js';
 document.getElementById('logo').innerHTML = LOGO;
+document.getElementById('lan').before(langSwitch());
 const err = document.getElementById('err');
 const params = new URLSearchParams(location.search);
 
@@ -103,7 +105,7 @@ document.getElementById('joinForm').addEventListener('submit', async (e) => {
   const code = input.value.trim();
   if (code.length !== 6) { err.textContent = 'Mã phòng gồm 6 chữ số, hiện trên Studio hoặc màn hình trình chiếu.'; input.focus(); return; }
   const r = await fetch(`/api/rooms/${code}`);
-  if (!r.ok) { err.textContent = `Không tìm thấy phòng ${code}. Kiểm tra lại mã, hoặc tạo phòng mới.`; return; }
+  if (!r.ok) { err.textContent = t('Không tìm thấy phòng {code}. Kiểm tra lại mã, hoặc tạo phòng mới.', { code }); return; }
   location.href = `/pad?room=${code}`;
 });
 </script>

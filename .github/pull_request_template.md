@@ -1,8 +1,9 @@
-## Thay đổi gì
+## What changed
 
-## Vì sao
+## Why
 
-## Đã kiểm tra
-- [ ] `npm run check` chạy sạch
-- [ ] Đã thử trên app desktop (ghi hệ điều hành):
-- [ ] Đã thử vẽ từ thiết bị khác (ghi thiết bị):
+## How it was tested
+- [ ] `npm run check` passes
+- [ ] Tried in the desktop app (OS):
+- [ ] Tried drawing from another device (which):
+- [ ] UI text added to `public/js/i18n.js` for both languages

@@ -7,10 +7,11 @@
     "dev": "tauri dev",
     "build": "tauri build",
     "tauri": "tauri",
-    "check:web": "for f in public/js/*.js; do node --input-type=module --check < \"$f\" || exit 1; done",
+    "check:web": "for f in public/js/*.js; do node --input-type=module --check < \"$f\" || exit 1; done && node --check scripts/record-demo.mjs",
     "check:rust": "cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings",
     "check": "npm run check:web && npm run check:rust",
-    "fmt": "cd src-tauri && cargo fmt"
+    "fmt": "cd src-tauri && cargo fmt",
+    "demo": "node scripts/record-demo.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0"

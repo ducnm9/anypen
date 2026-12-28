@@ -3,6 +3,8 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-28
 ### Changed
 - **Renamed the project from Tavora to Anypen** (the old name was already used by other apps), with a new logo. App identifier is now `app.anypen.desktop`; the repository is `ducnm9/anypen`.
 
@@ -35,3 +37,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ### Added
 - Multi-device web whiteboard: Studio, Pad and Display, joined with a QR code.
 - Pressure-sensitive pen, highlighter, eraser, laser, undo/redo, pages, page backgrounds, slide image upload, PNG export.
+
+[Unreleased]: https://github.com/ducnm9/anypen/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ducnm9/anypen/releases/tag/v0.3.0

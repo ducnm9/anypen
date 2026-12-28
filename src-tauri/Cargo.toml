@@ -1,6 +1,6 @@
 [package]
 name = "anypen"
-version = "0.2.0"
+version = "0.3.0"
 description = "Anypen — Every Device. Every Idea. Universal Interactive Whiteboard"
 authors = ["ducnm9 (https://github.com/ducnm9)"]
 repository = "https://github.com/ducnm9/anypen"

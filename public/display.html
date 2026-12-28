@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavora Display</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tavora.css">
+</head>
+<body>
+<div class="display" id="root">
+  <div class="tv-board" id="board"></div>
+  <div class="join-card" id="join">
+    <img id="qr" alt="Mã QR để kết nối bảng vẽ">
+    <div>
+      <small>Quét để vẽ · Mã phòng</small>
+      <div class="code" id="code"></div>
+      <small id="url"></small>
+    </div>
+  </div>
+  <div class="badge" id="badge"></div>
+</div>
+<script type="module">
+import { Board } from '/js/board.js';
+import { Link, bindBoard } from '/js/net.js';
+import { LOGO } from '/js/ui.js';
+
+const $ = (id) => document.getElementById(id);
+const room = new URLSearchParams(location.search).get('room');
+if (!/^\d{6}$/.test(room || '')) location.href = '/';
+
+let base = location.origin;
+try {
+  const info = await (await fetch('/api/info')).json();
+  if (/^(localhost|127\.)/.test(location.hostname)) base = info.base;
+} catch {}
+const padUrl = `${base}/pad?room=${room}`;
+$('qr').src = `/api/qr?text=${encodeURIComponent(padUrl)}`;
+$('code').textContent = room;
+$('url').textContent = padUrl.replace(/^https?:\/\//, '');
+$('badge').innerHTML = LOGO;
+
+const board = new Board($('board'));
+const link = new Link({ room, role: 'display', name: 'Màn hình trình chiếu' });
+bindBoard(board, link, {
+  onPeers: (list) => {
+    $('join').classList.toggle('hide', list.some((p) => p.role === 'pad'));
+  },
+});
+
+// Hide the join card / badge while people draw; bring the cursor back on mouse move.
+let idle;
+const wake = () => { $('root').classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => $('root').classList.add('idle'), 2500); };
+link.on('s:start', wake);
+document.addEventListener('mousemove', () => { $('root').style.cursor = 'default'; clearTimeout(window.__c); window.__c = setTimeout(() => $('root').style.cursor = 'none', 1500); });
+
+// Click or F to go fullscreen; Q toggles the join card; arrows change page.
+const fs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$('board').addEventListener('dblclick', fs);
+$('board').addEventListener('click', () => { if (!document.fullscreenElement) fs(); });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') fs();
+  else if (e.key === 'q' || e.key === 'Q') $('join').classList.toggle('hide');
+  else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') link.send({ t: 'page', action: 'next' });
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') link.send({ t: 'page', action: 'prev' });
+});
+</script>
+</body>
+</html>

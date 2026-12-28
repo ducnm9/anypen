@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" class="overlay-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavora Overlay</title>
+<link rel="stylesheet" href="/css/tavora.css">
+</head>
+<body>
+<div class="overlay-root"><div class="tv-board" id="board"></div></div>
+<script type="module">
+// Transparent layer that the desktop app floats above every other window.
+// Board mode: the current whiteboard page covers the screen. Slide mode: only ink, on top of the slideshow.
+import { Board } from '/js/board.js';
+import { Link, bindBoard } from '/js/net.js';
+
+const room = new URLSearchParams(location.search).get('room');
+const board = new Board(document.getElementById('board'));
+const link = new Link({ room, role: 'overlay', name: 'Lớp phủ màn hình' });
+const sync = () => { document.body.dataset.fill = board.page?.bg?.type || 'white'; };
+bindBoard(board, link, { onState: sync });
+link.on('bg', sync);
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavora — Every Device. Every Idea.</title>
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/tavora.css">
+</head>
+<body>
+<div class="landing">
+  <header>
+    <span id="logo"></span>
+    <span class="pill" id="lan" data-s="online">Mạng nội bộ</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Universal Interactive Whiteboard</div>
+      <h1>Every Device.<br><em>Every Idea.</em></h1>
+      <p class="lead">Biến iPad, máy tính bảng Android, điện thoại hay bất kỳ máy tính nào thành bảng vẽ cho màn hình trình chiếu. Không cần cài app, chỉ cần quét mã QR.</p>
+      <div class="cta">
+        <button class="btn primary" id="create">Tạo phòng mới</button>
+        <form class="join" id="joinForm" novalidate>
+          <label for="code" class="sr" style="position:absolute;left:-9999px">Mã phòng</label>
+          <input id="code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Mã phòng 6 số">
+          <button class="btn" type="submit">Tham gia</button>
+        </form>
+      </div>
+      <div class="field-err" id="err" role="alert"></div>
+    </div>
+    <div class="devices-art" aria-hidden="true">
+      <svg viewBox="0 0 500 400" width="100%" height="100%">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb36b"/></linearGradient>
+        </defs>
+        <!-- projector / display -->
+        <rect x="70" y="20" width="400" height="230" rx="10" fill="#14161b" stroke="#2a2e38"/>
+        <rect x="84" y="34" width="372" height="202" rx="4" fill="#fff"/>
+        <path d="M120 170 C 160 90, 210 90, 240 150 S 320 210, 360 110" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M130 200 h120" stroke="#111318" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="400" cy="80" r="22" fill="none" stroke="#0090FF" stroke-width="5"/>
+        <!-- laptop -->
+        <rect x="10" y="250" width="200" height="120" rx="8" fill="#1b1e24" stroke="#2a2e38"/>
+        <rect x="22" y="262" width="176" height="96" rx="3" fill="#0c0d10"/>
+        <rect x="64" y="274" width="92" height="52" rx="2" fill="#fff"/>
+        <path d="M76 312 C 90 290, 104 290, 112 304 S 130 318, 142 294" fill="none" stroke="#ff6a3d" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="0" y="368" width="220" height="10" rx="5" fill="#262a33"/>
+        <!-- tablet -->
+        <rect x="270" y="270" width="160" height="116" rx="12" fill="#1b1e24" stroke="#2a2e38"/>
+        <rect x="280" y="280" width="140" height="96" rx="4" fill="#fff"/>
+        <path d="M296 350 C 320 300, 350 300, 370 330 S 400 350, 410 310" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+        <!-- phone -->
+        <rect x="446" y="300" width="48" height="90" rx="9" fill="#1b1e24" stroke="#2a2e38"/>
+        <rect x="451" y="308" width="38" height="72" rx="3" fill="#fff"/>
+        <circle cx="470" cy="344" r="9" fill="none" stroke="#30A46C" stroke-width="3"/>
+        <!-- links -->
+        <path d="M210 300 C 240 260, 250 260, 270 300" fill="none" stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <path d="M350 270 L 330 250" stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <path d="M470 300 L 440 250" stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="4 5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="n">01</span><b>Tạo phòng trên máy tính</b><span>Studio hiện mã QR, mã phòng và bảng xem trước.</span></div>
+    <div class="step"><span class="n">02</span><b>Kết nối thiết bị vẽ</b><span>iPad, Android, điện thoại, máy tính bảng Windows, bảng vẽ Wacom… quét QR là vẽ được.</span></div>
+    <div class="step"><span class="n">03</span><b>Trình chiếu</b><span>Mở màn hình trình chiếu trên máy chiếu, TV hay màn hình phụ. Nét vẽ hiện ngay lập tức.</span></div>
+  </section>
+
+  <footer>
+    <span>Tavora · Every Device. Every Idea.</span>
+    <span>Các thiết bị cần dùng chung một mạng Wi‑Fi</span>
+  </footer>
+</div>
+
+<script type="module">
+import { LOGO } from '/js/ui.js';
+document.getElementById('logo').innerHTML = LOGO;
+const err = document.getElementById('err');
+const params = new URLSearchParams(location.search);
+
+document.getElementById('create').addEventListener('click', async (e) => {
+  e.currentTarget.disabled = true;
+  try {
+    const r = await fetch('/api/rooms', { method: 'POST' });
+    const { code } = await r.json();
+    location.href = `/host?room=${code}`;
+  } catch {
+    err.textContent = 'Không tạo được phòng. Kiểm tra server Tavora đang chạy rồi thử lại.';
+    e.currentTarget.disabled = false;
+  }
+});
+
+const input = document.getElementById('code');
+input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 6); err.textContent = ''; });
+if (params.get('room')) input.value = params.get('room');
+
+document.getElementById('joinForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const code = input.value.trim();
+  if (code.length !== 6) { err.textContent = 'Mã phòng gồm 6 chữ số, hiện trên Studio hoặc màn hình trình chiếu.'; input.focus(); return; }
+  const r = await fetch(`/api/rooms/${code}`);
+  if (!r.ok) { err.textContent = `Không tìm thấy phòng ${code}. Kiểm tra lại mã, hoặc tạo phòng mới.`; return; }
+  location.href = `/pad?room=${code}`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "tavora",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Tavora — Every Device. Every Idea. Universal Interactive Whiteboard.",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "check:web": "for f in public/js/*.js; do node --input-type=module --check < \"$f\" || exit 1; done",
+    "check:rust": "cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings",
+    "check": "npm run check:web && npm run check:rust",
+    "fmt": "cd src-tauri && cargo fmt"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavora Studio</title>
+<meta name="theme-color" content="#14161b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tavora.css">
+</head>
+<body>
+<div class="studio">
+  <header>
+    <a href="/" id="logo" aria-label="Tavora — trang chủ"></a>
+    <span class="room-code" id="roomCode" title="Mã phòng">——————</span>
+    <span class="pill" id="status" data-s="connecting">Đang kết nối</span>
+    <span class="mode-chip app-only" id="modeChip" hidden>Lớp phủ: tắt</span>
+    <span class="spacer"></span>
+    <button class="btn sm" id="openDisplay"></button>
+  </header>
+  <main>
+    <aside>
+      <div class="sec app-only" id="overlaySec" hidden>
+        <h3>Lớp phủ màn hình</h3>
+        <div class="seg" role="group" aria-label="Chế độ lớp phủ">
+          <button data-set="off">Tắt</button>
+          <button data-set="slide">Slide</button>
+          <button data-set="board">Bảng</button>
+        </div>
+        <label class="hint" for="displaySel" style="display:block;margin-top:12px">Hiện trên màn hình</label>
+        <select class="sel" id="displaySel"></select>
+        <div class="shortcuts" style="margin-top:12px">
+          <span class="kbd">⌃⌥B</span><span>Bật/tắt bảng trắng</span>
+          <span class="kbd">⌃⌥S</span><span>Vẽ đè lên slide</span>
+          <span class="kbd">⌃⌥C</span><span>Xoá nét đang hiện</span>
+          <span class="kbd">Esc</span><span>Ẩn lớp phủ</span>
+        </div>
+        <p class="hint">Phím nóng dùng được cả khi PowerPoint hay Keynote đang chiếu. Vẽ từ iPad khi lớp phủ đang ẩn sẽ tự bật lại.</p>
+      </div>
+      <div class="sec">
+        <h3>Kết nối thiết bị vẽ</h3>
+        <div class="qr-card"><img id="qrPad" alt="Mã QR để mở bảng vẽ trên thiết bị khác"></div>
+        <div class="url-row">
+          <input id="padUrl" readonly aria-label="Link bảng vẽ">
+          <button class="btn sm" data-copy="padUrl" title="Sao chép link" aria-label="Sao chép link bảng vẽ"></button>
+        </div>
+        <p class="hint" id="lanHint">Quét bằng camera của iPad, máy tính bảng hoặc điện thoại trong cùng mạng Wi‑Fi.</p>
+      </div>
+      <div class="sec">
+        <h3>Màn hình trình chiếu</h3>
+        <div class="url-row" style="margin-top:0">
+          <input id="displayUrl" readonly aria-label="Link màn hình trình chiếu">
+          <button class="btn sm" data-copy="displayUrl" title="Sao chép link" aria-label="Sao chép link trình chiếu"></button>
+        </div>
+        <p class="hint">Kéo cửa sổ trình chiếu sang màn hình phụ / máy chiếu rồi bấm vào để toàn màn hình. Smart TV có trình duyệt cũng mở được link này.</p>
+      </div>
+      <div class="sec">
+        <h3>Thiết bị đang kết nối <span id="peerCount"></span></h3>
+        <ul class="peer-list" id="peers"></ul>
+      </div>
+    </aside>
+
+    <section class="center">
+      <div class="tv-board" id="board"></div>
+      <div id="toolbar"></div>
+    </section>
+
+    <aside class="right">
+      <div class="sec">
+        <h3>Nền trang</h3>
+        <div class="bg-grid-opts" id="bgOpts" role="radiogroup" aria-label="Nền trang">
+          <button class="bg-opt o-white" data-bg="white" role="radio"><span>Trắng</span></button>
+          <button class="bg-opt o-black" data-bg="black" role="radio"><span>Bảng đen</span></button>
+          <button class="bg-opt o-grid" data-bg="grid" role="radio"><span>Ô vuông</span></button>
+          <button class="bg-opt o-lines" data-bg="lines" role="radio"><span>Dòng kẻ</span></button>
+          <button class="bg-opt o-dots" data-bg="dots" role="radio"><span>Chấm</span></button>
+          <button class="bg-opt o-image" data-bg="image" role="radio" disabled title="Tải ảnh lên để dùng"><span>Ảnh / slide</span></button>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>Slide &amp; ảnh</h3>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" multiple hidden>
+          <b>Chọn ảnh</b> hoặc kéo thả vào đây.<br>Mỗi ảnh thành một trang để vẽ lên.
+        </label>
+        <p class="hint">Có thể dán ảnh bằng <span class="kbd">Ctrl/⌘ V</span>. Slide PowerPoint/Keynote: xuất ra ảnh PNG/JPG rồi kéo vào.</p>
+      </div>
+      <div class="sec">
+        <h3>Trang</h3>
+        <div class="pages" id="pages"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn sm" id="delPage">Xoá trang này</button>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>Phím tắt</h3>
+        <div class="shortcuts">
+          <span class="kbd">P</span><span>Bút</span>
+          <span class="kbd">H</span><span>Bút dạ quang</span>
+          <span class="kbd">E</span><span>Tẩy</span>
+          <span class="kbd">L</span><span>Laser</span>
+          <span class="kbd">1–5</span><span>Cỡ nét</span>
+          <span class="kbd">← →</span><span>Chuyển trang</span>
+          <span class="kbd">⌘/Ctrl Z</span><span>Hoàn tác</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script type="module">
+import { Board } from '/js/board.js';
+import { Link, bindBoard } from '/js/net.js';
+import { buildToolbar, ICON, LOGO, toaster, deviceIcon } from '/js/ui.js';
+
+const room = new URLSearchParams(location.search).get('room');
+if (!/^\d{6}$/.test(room || '')) location.href = '/';
+
+const $ = (id) => document.getElementById(id);
+const toast = toaster();
+$('logo').innerHTML = LOGO;
+$('roomCode').textContent = room;
+$('openDisplay').innerHTML = `${ICON.monitor}<span>Mở màn hình trình chiếu</span>`;
+for (const b of document.querySelectorAll('[data-copy]')) b.innerHTML = ICON.copy;
+
+// ----- Links & QR -----
+let base = location.origin;
+let isApp = false;
+try {
+  const info = await (await fetch('/api/info')).json();
+  isApp = !!info.app;
+  if (/^(localhost|127\.)/.test(location.hostname)) base = info.base;
+  if (/localhost/.test(base)) $('lanHint').textContent = 'Máy này chưa kết nối mạng LAN, nên thiết bị khác chưa vào được. Hãy kết nối Wi‑Fi rồi tải lại trang.';
+} catch {}
+const padUrl = `${base}/pad?room=${room}`;
+const displayUrl = `${base}/display?room=${room}`;
+$('padUrl').value = padUrl;
+$('displayUrl').value = displayUrl;
+$('qrPad').src = `/api/qr?text=${encodeURIComponent(padUrl)}`;
+
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const v = $(b.dataset.copy).value;
+  try { await navigator.clipboard.writeText(v); toast('Đã sao chép link'); }
+  catch { $(b.dataset.copy).select(); toast('Nhấn Ctrl/⌘ C để sao chép'); }
+});
+
+$('openDisplay').addEventListener('click', () => {
+  window.open(`/display?room=${room}`, `tavora-display-${room}`, 'popup,width=1280,height=720');
+});
+
+// ----- Board -----
+const board = new Board($('board'), { interactive: true });
+board.stage.dataset.interactive = '';
+const link = new Link({ room, role: 'host', name: 'Studio' });
+const tb = buildToolbar($('toolbar'), board, link, {
+  toast,
+  extras: (el) => {
+    el.innerHTML = `<button class="tb-btn" id="export" title="Tải trang này về (PNG)" aria-label="Tải trang về dạng PNG">${ICON.download}</button>`;
+    el.querySelector('#export').addEventListener('click', async () => {
+      const url = await board.toPNG();
+      const a = document.createElement('a');
+      a.href = url; a.download = `tavora-${room}-trang-${board.pageIndex + 1}.png`; a.click();
+    });
+  },
+});
+
+const MODE_TEXT = { off: 'Lớp phủ: tắt', slide: 'Lớp phủ: Slide', board: 'Lớp phủ: Bảng' };
+function renderSide() {
+  if (isApp) {
+    $('modeChip').textContent = MODE_TEXT[board.mode] || MODE_TEXT.off;
+    $('modeChip').dataset.mode = board.mode;
+    for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', b.dataset.set === board.mode);
+  }
+  const onSlide = board.page?.id === 'slide';
+  for (const b of $('bgOpts').querySelectorAll('[data-bg]')) b.disabled = onSlide || (b.dataset.bg === 'image' && !lastImage);
+  const bg = board.page?.bg?.type;
+  for (const b of $('bgOpts').querySelectorAll('[data-bg]')) b.setAttribute('aria-checked', b.dataset.bg === bg);
+  const boardPages = board.pages.filter((p) => p.id !== 'slide');
+  $('pages').innerHTML = boardPages.map((p, i) =>
+    `<button data-goto="${i}" aria-current="${!onSlide && i === board.pageIndex}" aria-label="Trang ${i + 1}">${i + 1}</button>`).join('');
+  $('delPage').disabled = onSlide || boardPages.length < 2;
+  tb.refresh();
+}
+let lastImage = null;
+
+bindBoard(board, link, {
+  onState: () => {
+    const bg = board.page?.bg;
+    if (bg?.type === 'image') lastImage = bg.url;
+    renderSide();
+  },
+  onPeers: (list) => {
+    const others = list.filter((p) => p.id !== link.you && p.role !== 'overlay');
+    $('peerCount').textContent = others.length ? `· ${others.length}` : '';
+    $('peers').innerHTML = others.length
+      ? others.map((p) => `<li>${deviceIcon(p)}<span class="meta"><b>${esc(p.name)}</b><span>${({ display: 'Trình chiếu', overlay: 'Lớp phủ', host: 'Studio' })[p.role] || 'Bảng vẽ'} · ${esc(p.device)}</span></span><span class="dot" style="background:${p.color};margin-left:auto"></span></li>`).join('')
+      : `<li class="peer-empty" style="display:block">Chưa có thiết bị nào. Quét mã QR ở trên để bắt đầu.</li>`;
+  },
+});
+
+const statusText = { online: 'Đã kết nối', connecting: 'Đang kết nối', offline: 'Mất kết nối, đang thử lại', error: 'Phòng không tồn tại' };
+link.on('status', (s) => { $('status').dataset.s = s; $('status').textContent = statusText[s]; });
+link.on('error', (m) => {
+  if (m.error === 'room_not_found') { toast('Phòng đã hết hạn. Đang tạo phòng mới…'); setTimeout(() => location.href = '/', 1500); }
+});
+link.on('peers', (m) => {
+  const prev = window.__peerIds || new Set();
+  const now = new Set(m.peers.map((p) => p.id));
+  for (const p of m.peers) if (!prev.has(p.id) && p.id !== link.you && prev.size) toast(`${p.name} đã kết nối`);
+  window.__peerIds = now;
+});
+link.on('welcome', (m) => { window.__peerIds = new Set(m.peers.map((p) => p.id)); });
+
+$('bgOpts').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-bg]');
+  if (!b || b.disabled) return;
+  const type = b.dataset.bg;
+  link.send({ t: 'bg', bg: type === 'image' ? { type, url: lastImage } : { type } });
+});
+// ----- Desktop overlay controls (only inside the Tavora app) -----
+if (isApp) {
+  for (const el of document.querySelectorAll('.app-only')) el.hidden = false;
+  document.querySelector('.seg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-set]');
+    if (!b) return;
+    const want = b.dataset.set;
+    if (want === board.mode) return;
+    link.send({ t: 'mode', toggle: want === 'off' ? 'off' : want });
+  });
+  const loadDisplays = async () => {
+    try {
+      const { displays } = await (await fetch('/api/app/displays')).json();
+      $('displaySel').innerHTML = displays.map((d) =>
+        `<option value="${d.index}" ${d.selected ? 'selected' : ''}>${esc(d.name)} · ${d.width}×${d.height}</option>`).join('');
+    } catch {}
+  };
+  $('displaySel').addEventListener('change', async (e) => {
+    await fetch('/api/app/display', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ index: +e.target.value }) });
+    loadDisplays();
+  });
+  $('displaySel').addEventListener('focus', loadDisplays);
+  loadDisplays();
+}
+
+$('pages').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-goto]');
+  if (b) link.send({ t: 'page', action: 'goto', index: +b.dataset.goto });
+});
+$('delPage').addEventListener('click', () => {
+  if (confirm(`Xoá trang ${board.pageIndex + 1} cùng mọi nét vẽ trên đó? Không hoàn tác được.`)) link.send({ t: 'page', action: 'delete' });
+});
+
+// ----- Image upload -----
+async function upload(files) {
+  const imgs = [...files].filter((f) => f.type.startsWith('image/'));
+  if (!imgs.length) { toast('Chỉ nhận file ảnh (PNG, JPG, WebP, GIF, SVG)'); return; }
+  toast(imgs.length > 1 ? `Đang tải ${imgs.length} ảnh…` : 'Đang tải ảnh…');
+  let first = true;
+  for (const f of imgs) {
+    const r = await fetch(`/api/rooms/${room}/media`, { method: 'POST', headers: { 'Content-Type': f.type }, body: f });
+    if (!r.ok) { toast(r.status === 413 ? `${f.name} lớn hơn 20 MB` : `Không tải được ${f.name}`); continue; }
+    const { url } = await r.json();
+    const pageEmpty = !board.page.strokes.length && board.page.bg.type !== 'image';
+    if (!(first && pageEmpty)) link.send({ t: 'page', action: 'add' });
+    link.send({ t: 'bg', bg: { type: 'image', url } });
+    lastImage = url;
+    first = false;
+  }
+}
+$('file').addEventListener('change', (e) => { upload(e.target.files); e.target.value = ''; });
+for (const target of [$('drop'), $('board')]) {
+  target.addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over'); });
+  target.addEventListener('dragleave', () => $('drop').classList.remove('over'));
+  target.addEventListener('drop', (e) => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files); });
+}
+window.addEventListener('paste', (e) => {
+  const files = [...(e.clipboardData?.files || [])];
+  if (files.length) { e.preventDefault(); upload(files); }
+});
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+</script>
+</body>
+</html>

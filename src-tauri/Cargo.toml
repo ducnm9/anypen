@@ -1,0 +1,37 @@
+[package]
+name = "tavora"
+version = "0.2.0"
+description = "Tavora — Every Device. Every Idea. Universal Interactive Whiteboard"
+edition = "2021"
+rust-version = "1.95"
+resolver = "3"
+
+[lib]
+name = "tavora_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = ["macos-private-api"] }
+tauri-plugin-global-shortcut = "2.4"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+rand = "0.9"
+qrcode = "0.14"
+local-ip-address = "0.6"
+rust-embed = "8"
+mime_guess = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

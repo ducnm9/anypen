@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tavora">
+<meta name="theme-color" content="#0c0d10">
+<title>Tavora Pad</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/css/tavora.css">
+</head>
+<body>
+<div class="pad">
+  <div class="top">
+    <div id="toolbar"></div>
+  </div>
+  <div class="tv-board" id="board"></div>
+</div>
+
+<div class="overlay" id="nameDlg" hidden>
+  <form class="card" id="nameForm">
+    <h2>Kết nối với phòng <span id="dlgRoom"></span></h2>
+    <p>Đặt tên để mọi người biết ai đang vẽ.</p>
+    <label>Tên thiết bị
+      <input id="nameInput" maxlength="40" autocomplete="nickname" enterkeyhint="go">
+    </label>
+    <button class="btn primary" type="submit">Bắt đầu vẽ</button>
+  </form>
+</div>
+
+<div class="overlay" id="offline" hidden>
+  <div class="card">
+    <h2 id="offTitle">Mất kết nối</h2>
+    <p id="offText">Đang thử kết nối lại với máy chủ Tavora. Nét vẽ mới sẽ được gửi khi có mạng trở lại.</p>
+    <a class="btn" href="/" id="offHome" hidden>Về trang chủ</a>
+  </div>
+</div>
+
+<script type="module">
+import { Board } from '/js/board.js';
+import { Link, bindBoard, deviceName } from '/js/net.js';
+import { buildToolbar, ICON, toaster } from '/js/ui.js';
+
+const $ = (id) => document.getElementById(id);
+const room = new URLSearchParams(location.search).get('room');
+if (!/^\d{6}$/.test(room || '')) location.href = '/';
+const toast = toaster();
+
+function start(name) {
+  const board = new Board($('board'), { interactive: true });
+  const link = new Link({ room, role: 'pad', name });
+  const tb = buildToolbar($('toolbar'), board, link, {
+    toast,
+    extras: (el) => {
+      el.innerHTML = `<span class="pill" id="status" data-s="connecting" title="Trạng thái kết nối">${room}</span>`
+        + (document.fullscreenEnabled ? `<button class="tb-btn" id="fs" title="Toàn màn hình" aria-label="Toàn màn hình">${ICON.expand}</button>` : '');
+      el.querySelector('#fs')?.addEventListener('click', () => {
+        document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+      });
+    },
+  });
+  bindBoard(board, link, { onState: () => tb.refresh() });
+
+  let offTimer;
+  link.on('status', (s) => {
+    const pill = $('status');
+    if (pill) pill.dataset.s = s;
+    clearTimeout(offTimer);
+    if (s === 'online') $('offline').hidden = true;
+    else if (s === 'error') {
+      $('offTitle').textContent = 'Không tìm thấy phòng';
+      $('offText').textContent = `Phòng ${room} không còn tồn tại. Có thể máy chủ đã khởi động lại. Hãy quét lại mã QR trên Studio.`;
+      $('offHome').hidden = false;
+      $('offline').hidden = false;
+    } else offTimer = setTimeout(() => { $('offline').hidden = false; }, 2500);
+  });
+  link.on('welcome', () => toast(`Đã kết nối phòng ${room}`));
+}
+
+// Ask for a name once per device, then remember it.
+const saved = localStorage.getItem('tavora.name');
+if (saved) start(saved);
+else {
+  $('dlgRoom').textContent = room;
+  $('nameInput').value = deviceName();
+  $('nameDlg').hidden = false;
+  $('nameForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('nameInput').value.trim() || deviceName();
+    localStorage.setItem('tavora.name', name);
+    $('nameDlg').hidden = true;
+    start(name);
+  });
+}
+
+// Keep the screen from scrolling/bouncing on iOS.
+document.addEventListener('touchmove', (e) => { if (!e.target.closest('.tv-toolbar')) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', (e) => e.preventDefault());
+</script>
+</body>
+</html>

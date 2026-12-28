@@ -1,0 +1,225 @@
+//! Tavora desktop: runs the local server, the Studio window and a transparent
+//! overlay that draws on top of whatever is on screen (PowerPoint, Keynote, web, video…).
+
+#[cfg(target_os = "macos")]
+mod mac;
+mod server;
+
+use server::{Action, AppEvent, DisplayInfo, Mode, Shared};
+use std::sync::{Arc, Mutex};
+use tauri::{
+    AppHandle, Manager, Monitor, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+};
+use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
+
+const BASE_PORT: u16 = 4310;
+
+struct AppState {
+    shared: Arc<Shared>,
+    room: String,
+    display: Mutex<usize>,
+}
+
+fn esc() -> Shortcut {
+    Shortcut::new(None, Code::Escape)
+}
+
+fn hotkeys() -> [(Shortcut, Action); 3] {
+    let m = Some(Modifiers::CONTROL | Modifiers::ALT);
+    [
+        (Shortcut::new(m, Code::KeyB), Action::ToggleBoard),
+        (Shortcut::new(m, Code::KeyS), Action::ToggleSlide),
+        (Shortcut::new(m, Code::KeyC), Action::Clear),
+    ]
+}
+
+fn bind() -> std::net::TcpListener {
+    for port in BASE_PORT..BASE_PORT + 20 {
+        if let Ok(l) = std::net::TcpListener::bind(("0.0.0.0", port)) {
+            return l;
+        }
+    }
+    std::net::TcpListener::bind(("0.0.0.0", 0)).expect("no free port")
+}
+
+fn monitors(app: &AppHandle) -> Vec<Monitor> {
+    app.available_monitors().unwrap_or_default()
+}
+
+/// Prefer the external screen (projector / second monitor); fall back to the main one.
+fn default_display(app: &AppHandle) -> usize {
+    let list = monitors(app);
+    let primary = app.primary_monitor().ok().flatten();
+    list.iter().position(|m| primary.as_ref().is_none_or(|p| p.position() != m.position())).unwrap_or(0)
+}
+
+fn refresh_displays(app: &AppHandle) {
+    let st = app.state::<AppState>();
+    let selected = *st.display.lock().unwrap();
+    let primary = app.primary_monitor().ok().flatten();
+    let mut extra = 0;
+    let list = monitors(app)
+        .iter()
+        .enumerate()
+        .map(|(i, m)| {
+            let is_primary = primary.as_ref().is_some_and(|p| p.position() == m.position());
+            let name = if is_primary {
+                "Màn hình chính".to_string()
+            } else {
+                extra += 1;
+                format!("Màn hình phụ {extra}")
+            };
+            DisplayInfo {
+                index: i,
+                name,
+                width: m.size().width,
+                height: m.size().height,
+                primary: is_primary,
+                selected: i == selected,
+            }
+        })
+        .collect();
+    *st.shared.displays.lock().unwrap() = list;
+}
+
+fn place_overlay(app: &AppHandle) {
+    let Some(win) = app.get_webview_window("overlay") else { return };
+    let st = app.state::<AppState>();
+    let list = monitors(app);
+    let idx = (*st.display.lock().unwrap()).min(list.len().saturating_sub(1));
+    if let Some(m) = list.get(idx) {
+        let _ = win.set_position(PhysicalPosition::new(m.position().x, m.position().y));
+        let _ = win.set_size(PhysicalSize::new(m.size().width, m.size().height));
+    }
+}
+
+fn show_overlay(win: &WebviewWindow, visible: bool) {
+    #[cfg(target_os = "macos")]
+    {
+        let w = win.clone();
+        let _ = win.run_on_main_thread(move || if visible { mac::show_without_focus(&w) } else { mac::hide(&w) });
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = if visible { win.show() } else { win.hide() };
+    }
+}
+
+fn on_mode(app: &AppHandle, mode: Mode) {
+    if let Some(win) = app.get_webview_window("overlay") {
+        if mode != Mode::Off {
+            place_overlay(app);
+        }
+        show_overlay(&win, mode != Mode::Off);
+    }
+    // Esc hides the overlay, but only while it is visible, so Esc keeps working everywhere else.
+    let gs = app.global_shortcut();
+    let registered = gs.is_registered(esc());
+    if mode != Mode::Off && !registered {
+        let _ = gs.register(esc());
+    } else if mode == Mode::Off && registered {
+        let _ = gs.unregister(esc());
+    }
+}
+
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, shortcut, event| {
+                    if event.state() != ShortcutState::Pressed {
+                        return;
+                    }
+                    let st = app.state::<AppState>();
+                    let action = if *shortcut == esc() {
+                        Some(Action::Hide)
+                    } else {
+                        hotkeys().into_iter().find(|(s, _)| s == shortcut).map(|(_, a)| a)
+                    };
+                    if let Some(a) = action {
+                        st.shared.act(&st.room, a);
+                    }
+                })
+                .build(),
+        )
+        .setup(|app| {
+            let listener = bind();
+            let port = listener.local_addr()?.port();
+            let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+            let shared = Shared::new(port, Some(tx));
+            let room = shared.create_room();
+            let handle = app.handle().clone();
+
+            app.manage(AppState {
+                shared: shared.clone(),
+                room: room.clone(),
+                display: Mutex::new(default_display(&handle)),
+            });
+            refresh_displays(&handle);
+
+            tauri::async_runtime::spawn(server::serve(listener, shared.clone()));
+
+            let base = format!("http://127.0.0.1:{port}");
+            let studio_url = format!("{base}/host?room={room}").parse()?;
+            WebviewWindowBuilder::new(app, "studio", WebviewUrl::External(studio_url))
+                .title("Tavora Studio")
+                .inner_size(1360.0, 860.0)
+                .min_inner_size(900.0, 600.0)
+                .build()?;
+
+            let overlay_url = format!("{base}/overlay?room={room}").parse()?;
+            let overlay = WebviewWindowBuilder::new(app, "overlay", WebviewUrl::External(overlay_url))
+                .title("Tavora Overlay")
+                .transparent(true)
+                .decorations(false)
+                .shadow(false)
+                .resizable(false)
+                .always_on_top(true)
+                .visible_on_all_workspaces(true)
+                .skip_taskbar(true)
+                .focused(false)
+                .visible(false)
+                .build()?;
+            overlay.set_ignore_cursor_events(true)?;
+            #[cfg(target_os = "macos")]
+            mac::configure_overlay(&overlay);
+            place_overlay(&handle);
+
+            for (s, _) in hotkeys() {
+                if let Err(e) = app.global_shortcut().register(s) {
+                    eprintln!("Không đăng ký được phím nóng {s:?}: {e}");
+                }
+            }
+
+            // React to mode changes from hotkeys, Studio or any Pad.
+            let primary = room.clone();
+            tauri::async_runtime::spawn(async move {
+                while let Some(ev) = rx.recv().await {
+                    match ev {
+                        AppEvent::Mode { room, mode } if room == primary => on_mode(&handle, mode),
+                        AppEvent::Mode { .. } => {}
+                        AppEvent::SelectDisplay(i) => {
+                            let st = handle.state::<AppState>();
+                            *st.display.lock().unwrap() = i;
+                            refresh_displays(&handle);
+                            place_overlay(&handle);
+                        }
+                    }
+                }
+            });
+
+            println!("\n  TAVORA — Every Device. Every Idea.");
+            println!("  Phòng: {room}  ·  Trong mạng LAN: {}\n", shared.lan_base());
+            Ok(())
+        })
+        .on_window_event(|window, event| {
+            // Closing the Studio quits the app (the overlay has no close button).
+            if window.label() == "studio" {
+                if let tauri::WindowEvent::CloseRequested { .. } = event {
+                    window.app_handle().exit(0);
+                }
+            }
+        })
+        .run(tauri::generate_context!())
+        .expect("error while running Tavora");
+}

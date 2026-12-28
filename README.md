@@ -88,6 +88,18 @@ You only need to do this once. Only bypass the warning for a copy you downloaded
 
 If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 
+### Windows Firewall
+
+The first time Anypen opens, Windows asks **"Do you want to allow public and private networks to access this app?"**. Click **Allow**. Anypen listens on port 4310 so your iPad or phone can connect; if you click Cancel, drawing devices cannot reach it.
+
+Clicked Cancel by mistake? Open **Start → "Allow an app through Windows Firewall" → Change settings**, tick **Anypen** (Private, and Public if your Wi‑Fi is marked public), then click **OK**. Or run this in an administrator PowerShell:
+
+```powershell
+New-NetFirewallRule -DisplayName "Anypen" -Direction Inbound -Program "$env:LOCALAPPDATA\Anypen\anypen.exe" -Action Allow
+```
+
+On macOS the firewall is off by default; if you turned it on, allow Anypen when asked.
+
 ### Linux AppImage
 
 ```bash

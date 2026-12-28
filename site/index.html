@@ -297,6 +297,14 @@ footer a:hover { color: var(--text); }
           <summary data-i="w.title">Windows shows “Windows protected your PC”</summary>
           <div class="body"><p data-i="w.p">Click More info, then Run anyway. This appears because the installer is not code-signed yet.</p></div>
         </details>
+        <details id="firewall">
+          <summary data-i="fw.title">Windows asks to allow Anypen through the firewall</summary>
+          <div class="body">
+            <p data-i="fw.p">Click Allow. Anypen listens on port 4310 so your iPad or phone can connect; with Cancel, drawing devices cannot reach it.</p>
+            <p data-i="fw.fix">Clicked Cancel? Open Start → “Allow an app through Windows Firewall” → Change settings, tick Anypen, then OK. Or in an administrator PowerShell:</p>
+            <span class="code">New-NetFirewallRule -DisplayName "Anypen" -Direction Inbound -Program "$env:LOCALAPPDATA\Anypen\anypen.exe" -Action Allow</span>
+          </div>
+        </details>
         <details>
           <summary data-i="l.title">Running the Linux AppImage</summary>
           <div class="body"><span class="code">chmod +x anypen_*.AppImage &amp;&amp; ./anypen_*.AppImage</span></div>
@@ -368,6 +376,9 @@ const VI = {
   'g.b': 'macOS 14 Sonoma trở xuống', 'g.b1': 'Trong thư mục Ứng dụng, chuột phải vào Anypen, chọn Mở, rồi bấm Mở.', 'g.c': 'Hoặc dùng Terminal',
   'w.title': 'Windows báo "Windows đã bảo vệ PC của bạn"', 'w.p': 'Bấm Thông tin thêm, rồi Vẫn chạy. Cảnh báo này xuất hiện vì bộ cài chưa được ký số.',
   'l.title': 'Chạy bản AppImage trên Linux',
+  'fw.title': 'Windows hỏi cho phép Anypen qua tường lửa',
+  'fw.p': 'Bấm Allow. Anypen mở cổng 4310 để iPad hoặc điện thoại kết nối vào; nếu bấm Cancel, thiết bị vẽ sẽ không kết nối được.',
+  'fw.fix': 'Lỡ bấm Cancel? Mở Start → "Allow an app through Windows Firewall" → Change settings, tích Anypen rồi bấm OK. Hoặc chạy trong PowerShell với quyền quản trị:',
   'q.title': 'Câu hỏi thường gặp',
   'q1.q': 'Có cần Internet không?', 'q1.a': 'Không. Máy tính và thiết bị vẽ chỉ cần chung một mạng Wi‑Fi. Internet chỉ dùng để kiểm tra cập nhật.',
   'q2.q': 'Những thiết bị nào vẽ được?', 'q2.a': 'Mọi thiết bị có trình duyệt hiện đại: iPad, iPhone, máy tính bảng và điện thoại Android, laptop cảm ứng Windows, Chromebook, hoặc máy tính khác có bảng vẽ.',
@@ -456,6 +467,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accep
   .finally(renderDownloads);
 
 if (myOS === 'mac') document.getElementById('gatekeeper').open = true;
+if (myOS === 'win') document.getElementById('firewall').open = true;
 
 // Respect reduced motion for the demo video
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }

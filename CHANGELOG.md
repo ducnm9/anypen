@@ -3,6 +3,8 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Windows Firewall help in the README (English/Vietnamese) and on the landing page: allow Anypen on first launch, and how to fix it after clicking Cancel. Found while testing 0.3.0 on Windows 11.
 
 ## [0.3.0] - 2026-12-28
 ### Changed

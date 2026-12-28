@@ -84,6 +84,18 @@ Chỉ cần làm một lần. Chỉ bỏ qua cảnh báo với bản tải từ 
 
 Nếu Windows hiện "Windows đã bảo vệ PC của bạn", bấm **Thông tin thêm → Vẫn chạy**.
 
+### Tường lửa Windows
+
+Lần đầu mở Anypen, Windows hỏi **"Do you want to allow public and private networks to access this app?"**. Bấm **Allow**. Anypen mở cổng 4310 để iPad hoặc điện thoại kết nối vào; nếu bấm Cancel, thiết bị vẽ sẽ không kết nối được.
+
+Lỡ bấm Cancel? Mở **Start → "Allow an app through Windows Firewall" → Change settings**, tích **Anypen** (Private, và cả Public nếu Wi‑Fi đang ở chế độ công cộng), rồi bấm **OK**. Hoặc chạy lệnh sau trong PowerShell với quyền quản trị:
+
+```powershell
+New-NetFirewallRule -DisplayName "Anypen" -Direction Inbound -Program "$env:LOCALAPPDATA\Anypen\anypen.exe" -Action Allow
+```
+
+Trên macOS, tường lửa mặc định đang tắt; nếu bạn đã bật, hãy cho phép Anypen khi được hỏi.
+
 ### Linux AppImage
 
 ```bash

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tavora — Every Device. Every Idea.</title>
+<title>Anypen — Every Device. Every Idea.</title>
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/tavora.css">
+<link rel="stylesheet" href="/css/anypen.css">
 </head>
 <body>
 <div class="landing">
@@ -71,7 +71,7 @@
   </section>
 
   <footer>
-    <span>Tavora · Every Device. Every Idea.</span>
+    <span>Anypen · Every Device. Every Idea.</span>
     <span>Các thiết bị cần dùng chung một mạng Wi‑Fi</span>
   </footer>
 </div>
@@ -91,7 +91,7 @@ document.getElementById('create').addEventListener('click', async (e) => {
     const { code } = await r.json();
     location.href = `/host?room=${code}`;
   } catch {
-    err.textContent = 'Không tạo được phòng. Kiểm tra server Tavora đang chạy rồi thử lại.';
+    err.textContent = 'Không tạo được phòng. Kiểm tra server Anypen đang chạy rồi thử lại.';
     e.currentTarget.disabled = false;
   }
 });

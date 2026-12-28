@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tavora Studio</title>
+<title>Anypen Studio</title>
 <meta name="theme-color" content="#14161b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/tavora.css">
+<link rel="stylesheet" href="/css/anypen.css">
 </head>
 <body>
 <div class="studio">
   <header>
-    <a href="/" id="logo" aria-label="Tavora — trang chủ"></a>
+    <a href="/" id="logo" aria-label="Anypen — trang chủ"></a>
     <span class="room-code" id="roomCode" title="Mã phòng">——————</span>
     <span class="pill" id="status" data-s="connecting">Đang kết nối</span>
     <span class="mode-chip app-only" id="modeChip" hidden>Lớp phủ: tắt</span>
     <span class="spacer"></span>
     <button class="pill update-pill" id="updatePill" hidden>Có bản cập nhật</button>
-    <button class="btn sm ghost icon-only" id="aboutBtn" title="Giới thiệu Tavora" aria-label="Giới thiệu Tavora"></button>
+    <button class="btn sm ghost icon-only" id="aboutBtn" title="Giới thiệu Anypen" aria-label="Giới thiệu Anypen"></button>
     <button class="btn sm" id="openDisplay"></button>
   </header>
   <main>
@@ -156,7 +156,7 @@ document.addEventListener('click', async (e) => {
 });
 
 $('openDisplay').addEventListener('click', () => {
-  window.open(`/display?room=${room}`, `tavora-display-${room}`, 'popup,width=1280,height=720');
+  window.open(`/display?room=${room}`, `anypen-display-${room}`, 'popup,width=1280,height=720');
 });
 
 // ----- Board -----
@@ -170,7 +170,7 @@ const tb = buildToolbar($('toolbar'), board, link, {
     el.querySelector('#export').addEventListener('click', async () => {
       const url = await board.toPNG();
       const a = document.createElement('a');
-      a.href = url; a.download = `tavora-${room}-trang-${board.pageIndex + 1}.png`; a.click();
+      a.href = url; a.download = `anypen-${room}-trang-${board.pageIndex + 1}.png`; a.click();
     });
   },
 });
@@ -228,7 +228,7 @@ $('bgOpts').addEventListener('click', (e) => {
   const type = b.dataset.bg;
   link.send({ t: 'bg', bg: type === 'image' ? { type, url: lastImage } : { type } });
 });
-// ----- Desktop overlay controls (only inside the Tavora app) -----
+// ----- Desktop overlay controls (only inside the Anypen app) -----
 if (isApp) {
   for (const el of document.querySelectorAll('.app-only')) el.hidden = false;
   document.querySelector('.seg').addEventListener('click', (e) => {
@@ -290,7 +290,7 @@ window.addEventListener('paste', (e) => {
 });
 
 // ----- About & updates -----
-const REPO_API = 'https://api.github.com/repos/ducnm9/TAVORA/releases/latest';
+const REPO_API = 'https://api.github.com/repos/ducnm9/anypen/releases/latest';
 $('aboutVersion').textContent = appVersion || '–';
 
 // Project links open in the system browser inside the app, in a new tab in a normal browser.
@@ -317,7 +317,7 @@ async function checkUpdates(manual = false) {
     if (!r.ok) throw new Error(String(r.status));
     const rel = await r.json();
     const latest = String(rel.tag_name || '').replace(/^v/, '');
-    localStorage.setItem('tavora.lastUpdateCheck', String(Date.now()));
+    localStorage.setItem('anypen.lastUpdateCheck', String(Date.now()));
     if (appVersion && latest && cmp(latest, appVersion) > 0) {
       $('updateStatus').textContent = t('Đã có bản {v}. Bạn đang dùng {cur}.', { v: latest, cur: appVersion });
       $('getUpdate').href = rel.html_url;
@@ -348,15 +348,15 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('about'
 $('checkUpdate').addEventListener('click', () => checkUpdates(true));
 $('updatePill').addEventListener('click', () => { about(); });
 
-const auto = localStorage.getItem('tavora.autoUpdate') !== 'off';
+const auto = localStorage.getItem('anypen.autoUpdate') !== 'off';
 $('autoUpdate').checked = auto;
-$('autoUpdate').addEventListener('change', (e) => localStorage.setItem('tavora.autoUpdate', e.target.checked ? 'on' : 'off'));
+$('autoUpdate').addEventListener('change', (e) => localStorage.setItem('anypen.autoUpdate', e.target.checked ? 'on' : 'off'));
 // Check quietly at most once a day, only in the desktop app.
-const last = +localStorage.getItem('tavora.lastUpdateCheck') || 0;
+const last = +localStorage.getItem('anypen.lastUpdateCheck') || 0;
 if (isApp && auto && Date.now() - last > 24 * 3600 * 1000) checkUpdates(false);
 
-// Called from the native app menu (About Tavora / Check for Updates…).
-window.tavora = { about, checkUpdates };
+// Called from the native app menu (About Anypen / Check for Updates…).
+window.anypen = { about, checkUpdates };
 
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 </script>
@@ -366,7 +366,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
     <div class="about-head">
       <img src="/app-icon.png" width="64" height="64" alt="">
       <div>
-        <h2 id="aboutTitle">Tavora</h2>
+        <h2 id="aboutTitle">Anypen</h2>
         <p>Every Device. Every Idea.</p>
         <p class="about-ver">Phiên bản <span id="aboutVersion">–</span></p>
       </div>
@@ -374,8 +374,8 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
     <p>Bảng vẽ tương tác cho mọi thiết bị: vẽ từ iPad, máy tính bảng hay điện thoại, đè lên bất cứ thứ gì trên màn hình.</p>
     <dl class="about-meta">
       <dt>Tác giả</dt><dd><a href="https://github.com/ducnm9" data-ext>ducnm9</a></dd>
-      <dt>Mã nguồn</dt><dd><a href="https://github.com/ducnm9/TAVORA" data-ext>github.com/ducnm9/TAVORA</a></dd>
-      <dt>Hỗ trợ</dt><dd><a href="https://github.com/ducnm9/TAVORA/issues/new/choose" data-ext>Báo lỗi hoặc đề xuất tính năng</a></dd>
+      <dt>Mã nguồn</dt><dd><a href="https://github.com/ducnm9/anypen" data-ext>github.com/ducnm9/anypen</a></dd>
+      <dt>Hỗ trợ</dt><dd><a href="https://github.com/ducnm9/anypen/issues/new/choose" data-ext>Báo lỗi hoặc đề xuất tính năng</a></dd>
     </dl>
     <div class="about-update">
       <div class="about-update-row">
@@ -385,7 +385,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
       <a class="btn primary sm" id="getUpdate" href="#" data-ext hidden>Tải bản mới</a>
       <label class="check"><input type="checkbox" id="autoUpdate"> Tự kiểm tra cập nhật khi mở app</label>
     </div>
-    <p class="about-foot">© 2026 ducnm9 · <a href="https://github.com/ducnm9/TAVORA/releases" data-ext>Ghi chú phát hành</a></p>
+    <p class="about-foot">© 2026 ducnm9 · <a href="https://github.com/ducnm9/anypen/releases" data-ext>Ghi chú phát hành</a></p>
   </div>
 </div>
 </body>

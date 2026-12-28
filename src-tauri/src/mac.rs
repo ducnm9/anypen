@@ -27,7 +27,7 @@ pub fn configure_overlay(win: &WebviewWindow) {
     }
 }
 
-/// Bring the overlay forward without activating Tavora, so the slideshow keeps keyboard focus.
+/// Bring the overlay forward without activating Anypen, so the slideshow keeps keyboard focus.
 pub fn show_without_focus(win: &WebviewWindow) {
     let Some(w) = ns(win) else { return };
     unsafe {

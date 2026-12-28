@@ -1,4 +1,4 @@
-//! Tavora desktop: runs the local server, the Studio window and a transparent
+//! Anypen desktop: runs the local server, the Studio window and a transparent
 //! overlay that draws on top of whatever is on screen (PowerPoint, Keynote, web, video…).
 
 #[cfg(target_os = "macos")]
@@ -130,7 +130,7 @@ fn open_link(app: &AppHandle, url: &str) {
     }
 }
 
-/// Runs a function exposed by the Studio page (`window.tavora`).
+/// Runs a function exposed by the Studio page (`window.anypen`).
 fn studio_call(app: &AppHandle, js: &str) {
     if let Some(w) = app.get_webview_window("studio") {
         let _ = w.show();
@@ -140,9 +140,9 @@ fn studio_call(app: &AppHandle, js: &str) {
 }
 
 fn build_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
-    let about = MenuItem::with_id(app, "about", "About Tavora", true, None::<&str>)?;
+    let about = MenuItem::with_id(app, "about", "About Anypen", true, None::<&str>)?;
     let updates = MenuItem::with_id(app, "updates", "Check for Updates…", true, None::<&str>)?;
-    let app_menu = SubmenuBuilder::new(app, "Tavora")
+    let app_menu = SubmenuBuilder::new(app, "Anypen")
         .item(&about)
         .item(&updates)
         .separator()
@@ -157,7 +157,7 @@ fn build_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     let edit = SubmenuBuilder::new(app, "Edit").undo().redo().separator().cut().copy().paste().select_all().build()?;
     let window = SubmenuBuilder::new(app, "Window").minimize().maximize().separator().close_window().build()?;
     let help = SubmenuBuilder::new(app, "Help")
-        .text("repo", "Tavora on GitHub")
+        .text("repo", "Anypen on GitHub")
         .text("issues", "Report an Issue…")
         .text("releases", "Release Notes")
         .build()?;
@@ -166,8 +166,8 @@ fn build_menu(app: &AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
 
 fn on_menu(app: &AppHandle, id: &str) {
     match id {
-        "about" => studio_call(app, "window.tavora && window.tavora.about()"),
-        "updates" => studio_call(app, "window.tavora && window.tavora.checkUpdates(true)"),
+        "about" => studio_call(app, "window.anypen && window.anypen.about()"),
+        "updates" => studio_call(app, "window.anypen && window.anypen.checkUpdates(true)"),
         "repo" => open_link(app, server::REPO_URL),
         "issues" => open_link(app, &format!("{}/issues/new/choose", server::REPO_URL)),
         "releases" => open_link(app, &format!("{}/releases", server::REPO_URL)),
@@ -216,7 +216,7 @@ pub fn run() {
             let base = format!("http://127.0.0.1:{port}");
             let studio_url = format!("{base}/host?room={room}").parse()?;
             WebviewWindowBuilder::new(app, "studio", WebviewUrl::External(studio_url))
-                .title("Tavora Studio")
+                .title("Anypen Studio")
                 .inner_size(1360.0, 860.0)
                 .min_inner_size(900.0, 600.0)
                 .build()?;
@@ -233,7 +233,7 @@ pub fn run() {
 
             let overlay_url = format!("{base}/overlay?room={room}").parse()?;
             let overlay = WebviewWindowBuilder::new(app, "overlay", WebviewUrl::External(overlay_url))
-                .title("Tavora Overlay")
+                .title("Anypen Overlay")
                 .transparent(true)
                 .decorations(false)
                 .shadow(false)
@@ -273,7 +273,7 @@ pub fn run() {
                 }
             });
 
-            println!("\n  TAVORA — Every Device. Every Idea.");
+            println!("\n  ANYPEN — Every Device. Every Idea.");
             println!("  Phòng: {room}  ·  Trong mạng LAN: {}\n", shared.lan_base());
             Ok(())
         })
@@ -286,5 +286,5 @@ pub fn run() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("error while running Tavora");
+        .expect("error while running Anypen");
 }

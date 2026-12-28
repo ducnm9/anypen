@@ -1,4 +1,4 @@
-// Tavora board: a 16:9 stage that renders strokes in normalized coordinates,
+// Anypen board: a 16:9 stage that renders strokes in normalized coordinates,
 // so every device — iPad, phone, laptop, projector — sees the same drawing.
 
 export const ASPECT = 16 / 9;

@@ -1,4 +1,4 @@
-# Contributing to Tavora
+# Contributing to Anypen
 
 Thanks for helping. Issues and pull requests are welcome in English or Vietnamese.
 
@@ -13,7 +13,7 @@ Thanks for helping. Issues and pull requests are welcome in English or Vietnames
 - **Before opening a PR:** run `npm run check` (JS syntax, `cargo fmt`, `cargo clippy -D warnings`). CI runs the same steps on macOS, Windows and Linux.
 - **WebSocket protocol:** every new message must be handled in both `src-tauri/src/server.rs` and `public/js/net.js`. Keep older pads working where possible.
 - **UI text:** write the Vietnamese string in the UI and add its English translation to `public/js/i18n.js` (Vietnamese text is the key). Strings with values use `t('… {name} …', { name })`. Buttons start with a verb ("Create a room", "Clear page").
-- **Screenshots and demo:** if you change the UI, run `npm run demo` with Tavora running to refresh `docs/media`.
+- **Screenshots and demo:** if you change the UI, run `npm run demo` with Anypen running to refresh `docs/media`.
 
 ## Manual checks worth doing
 - Draw from an iPad or phone in both Board and Slide modes.

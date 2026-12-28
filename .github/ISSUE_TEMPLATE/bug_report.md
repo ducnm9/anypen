@@ -16,6 +16,6 @@ labels: bug
 - Computer running the desktop app (OS and version):
 - Drawing device (iPad / Android / phone…, and browser):
 - Presentation app (Keynote, PowerPoint…), and whether it was full screen:
-- Tavora version:
+- Anypen version:
 
 **Screenshots or video** (if any)

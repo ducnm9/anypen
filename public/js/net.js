@@ -1,4 +1,4 @@
-// Connection to the Tavora server, with automatic reconnect and full resync.
+// Connection to the Anypen server, with automatic reconnect and full resync.
 import { t } from './i18n.js';
 
 export function deviceName() {

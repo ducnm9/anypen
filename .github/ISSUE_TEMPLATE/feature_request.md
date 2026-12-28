@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: An idea to make Tavora better
+about: An idea to make Anypen better
 labels: enhancement
 ---
 

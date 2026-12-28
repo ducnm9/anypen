@@ -6,13 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tavora">
+<meta name="apple-mobile-web-app-title" content="Anypen">
 <meta name="theme-color" content="#0c0d10">
-<title>Tavora Pad</title>
+<title>Anypen Pad</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/tavora.css">
+<link rel="stylesheet" href="/css/anypen.css">
 </head>
 <body>
 <div class="pad">
@@ -36,7 +36,7 @@
 <div class="overlay" id="offline" hidden>
   <div class="card">
     <h2 id="offTitle">Mất kết nối</h2>
-    <p id="offText">Đang thử kết nối lại với máy chủ Tavora. Nét vẽ mới sẽ được gửi khi có mạng trở lại.</p>
+    <p id="offText">Đang thử kết nối lại với máy chủ Anypen. Nét vẽ mới sẽ được gửi khi có mạng trở lại.</p>
     <a class="btn" href="/" id="offHome" hidden>Về trang chủ</a>
   </div>
 </div>
@@ -87,8 +87,8 @@ function start(name) {
 // Ask for a name once per device, then remember it.
 // ?name= skips the name prompt (kiosks, pre-named QR codes).
 const named = new URLSearchParams(location.search).get('name');
-if (named) localStorage.setItem('tavora.name', named.slice(0, 40));
-const saved = localStorage.getItem('tavora.name');
+if (named) localStorage.setItem('anypen.name', named.slice(0, 40));
+const saved = localStorage.getItem('anypen.name');
 if (saved) start(saved);
 else {
   $('dlgRoom').textContent = room;
@@ -97,7 +97,7 @@ else {
   $('nameForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('nameInput').value.trim() || deviceName();
-    localStorage.setItem('tavora.name', name);
+    localStorage.setItem('anypen.name', name);
     $('nameDlg').hidden = true;
     start(name);
   });

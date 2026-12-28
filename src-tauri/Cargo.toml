@@ -1,16 +1,16 @@
 [package]
-name = "tavora"
+name = "anypen"
 version = "0.2.0"
-description = "Tavora — Every Device. Every Idea. Universal Interactive Whiteboard"
+description = "Anypen — Every Device. Every Idea. Universal Interactive Whiteboard"
 authors = ["ducnm9 (https://github.com/ducnm9)"]
-repository = "https://github.com/ducnm9/TAVORA"
-homepage = "https://github.com/ducnm9/TAVORA"
+repository = "https://github.com/ducnm9/anypen"
+homepage = "https://github.com/ducnm9/anypen"
 edition = "2021"
 rust-version = "1.95"
 resolver = "3"
 
 [lib]
-name = "tavora_lib"
+name = "anypen_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

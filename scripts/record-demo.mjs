@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Regenerates the README screenshots and demo video.
 //
-//   1. Start Tavora (npm run dev) so the server listens on http://127.0.0.1:4310
+//   1. Start Anypen (npm run dev) so the server listens on http://127.0.0.1:4310
 //   2. node scripts/record-demo.mjs            (needs Google Chrome and ffmpeg)
 //
 // It creates a private demo room, plays scripted pen strokes into it over WebSocket,
@@ -25,7 +25,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // ---------- Chrome DevTools protocol ----------
 async function launchChrome() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tavora-chrome-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anypen-chrome-'));
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${dir}`,
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--mute-audio',
@@ -157,8 +157,8 @@ const SLIDE_HTML = `<!doctype html><html><head><meta charset="utf-8"></head><bod
 
 const COMPOSE_HTML = (room) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;width:1600px;height:900px;background:#0c0d10;font-family:-apple-system,Helvetica,Arial;color:#eceef2;overflow:hidden">
 <div style="position:absolute;left:56px;top:40px;display:flex;align-items:center;gap:12px">
-  <svg width="30" height="30" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ff6a3d"/><path d="M9 11h14M16 11v12" stroke="#0c0d10" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="2.2" fill="#0c0d10"/></svg>
-  <b style="letter-spacing:.28em;font-size:18px">TAVORA</b><span style="color:#8b909c;font-size:16px;margin-left:10px">Every Device. Every Idea.</span>
+  <svg width="30" height="30" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="#ff6a3d"/><path d="M9.5 24 16 8.5 22.5 24" fill="none" stroke="#0c0d10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.6" r="2.3" fill="#0c0d10"/></svg>
+  <b style="letter-spacing:.28em;font-size:18px">ANYPEN</b><span style="color:#8b909c;font-size:16px;margin-left:10px">Every Device. Every Idea.</span>
 </div>
 <div style="position:absolute;left:56px;top:150px;width:700px;height:500px;border-radius:34px;background:#1b1e24;border:1px solid #2a2e38;padding:22px;box-sizing:border-box">
   <div style="width:656px;height:456px;overflow:hidden;border-radius:14px">
@@ -178,7 +178,7 @@ const dataUrl = (html) => 'data:text/html;base64,' + Buffer.from(html).toString(
 // ---------- Main ----------
 async function main() {
   const info = await (await fetch(`${BASE}/api/info`)).json().catch(() => null);
-  if (!info) throw new Error(`Tavora is not running at ${BASE}. Start it with: npm run dev`);
+  if (!info) throw new Error(`Anypen is not running at ${BASE}. Start it with: npm run dev`);
   const { code: room } = await (await fetch(`${BASE}/api/rooms`, { method: 'POST' })).json();
   console.log('Demo room', room);
 
@@ -200,7 +200,7 @@ async function main() {
 
     // Demo video: pad + projector side by side while the drawer plays the script
     const stage = await openPage(1600, 900, 1);
-    // Load the composition on Tavora's own origin so the iframes are allowed to load.
+    // Load the composition on Anypen's own origin so the iframes are allowed to load.
     await stage.goto(`${BASE}/join`, 300);
     await stage.send('Runtime.evaluate', { expression: `document.open();document.write(${JSON.stringify(COMPOSE_HTML(room))});document.close();` });
     await sleep(3000);
@@ -240,7 +240,7 @@ async function main() {
     drawer.ws.close();
 
     // Frames -> MP4 + GIF
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tavora-frames-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'anypen-frames-'));
     const list = [];
     frames.forEach((f, i) => {
       const file = path.join(tmp, `f${String(i).padStart(5, '0')}.jpg`);

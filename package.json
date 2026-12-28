@@ -1,19 +1,19 @@
 {
-  "name": "tavora",
+  "name": "anypen",
   "version": "0.2.0",
   "private": true,
-  "description": "Tavora — Every Device. Every Idea. Universal Interactive Whiteboard.",
+  "description": "Anypen — Every Device. Every Idea. Universal Interactive Whiteboard.",
   "author": {
     "name": "ducnm9",
     "url": "https://github.com/ducnm9"
   },
-  "homepage": "https://github.com/ducnm9/TAVORA#readme",
+  "homepage": "https://github.com/ducnm9/anypen#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ducnm9/TAVORA.git"
+    "url": "git+https://github.com/ducnm9/anypen.git"
   },
   "bugs": {
-    "url": "https://github.com/ducnm9/TAVORA/issues"
+    "url": "https://github.com/ducnm9/anypen/issues"
   },
   "scripts": {
     "dev": "tauri dev",

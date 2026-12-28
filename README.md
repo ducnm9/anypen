@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" width="96" alt="Tavora logo">
+<img src="src-tauri/icons/128x128@2x.png" width="96" alt="Anypen logo">
 
-# Tavora
+# Anypen
 
 **Every Device. Every Idea.**
 Universal interactive whiteboard: draw from any device, on top of anything on your screen.
 
-[![CI](https://github.com/ducnm9/TAVORA/actions/workflows/ci.yml/badge.svg)](https://github.com/ducnm9/TAVORA/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/ducnm9/TAVORA?include_prereleases&label=release)](https://github.com/ducnm9/TAVORA/releases/latest)
+[![CI](https://github.com/ducnm9/anypen/actions/workflows/ci.yml/badge.svg)](https://github.com/ducnm9/anypen/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/ducnm9/anypen?include_prereleases&label=release)](https://github.com/ducnm9/anypen/releases/latest)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-555)
 ![Built with Tauri](https://img.shields.io/badge/built_with-Tauri_2-24C8DB?logo=tauri&logoColor=white)
 ![Languages](https://img.shields.io/badge/UI-English%20%7C%20Ti%E1%BA%BFng%20Vi%E1%BB%87t-ff6a3d)
@@ -21,11 +21,11 @@ Universal interactive whiteboard: draw from any device, on top of anything on yo
 
 </div>
 
-## Why Tavora
+## Why Anypen
 
 Presenters keep running into the same problems:
 
-| Pain | What Tavora does |
+| Pain | What Anypen does |
 |---|---|
 | You want to circle or sketch on a slide, but drawing with a mouse looks bad and stops the flow | **Slide mode** (`⌃⌥S`): a transparent ink layer floats over PowerPoint, Keynote, Canva, a browser or a video |
 | The slide has no room to explain something properly | **Board mode** (`⌃⌥B`): a whiteboard covers the screen. Press again to go straight back to the slide |
@@ -36,9 +36,9 @@ Presenters keep running into the same problems:
 
 | Studio (your computer) | Pad (iPad, tablet or phone) |
 |---|---|
-| <img src="docs/media/studio.png" alt="Tavora Studio with QR code, overlay controls and a live board preview"> | <img src="docs/media/pad.png" alt="Tavora Pad annotating a slide"> |
+| <img src="docs/media/studio.png" alt="Anypen Studio with QR code, overlay controls and a live board preview"> | <img src="docs/media/pad.png" alt="Anypen Pad annotating a slide"> |
 | **Presentation screen** | **Start page** |
-| <img src="docs/media/display.png" alt="Presentation screen showing an annotated slide"> | <img src="docs/media/landing.png" alt="Tavora start page"> |
+| <img src="docs/media/display.png" alt="Presentation screen showing an annotated slide"> | <img src="docs/media/landing.png" alt="Anypen start page"> |
 
 ## Features
 
@@ -53,36 +53,36 @@ Presenters keep running into the same problems:
 
 ## Install
 
-Download the installer for your system from the [**Releases**](https://github.com/ducnm9/TAVORA/releases/latest) page.
+Download the installer for your system from the [**Releases**](https://github.com/ducnm9/anypen/releases/latest) page.
 
 | System | File |
 |---|---|
-| macOS (Apple Silicon) | `Tavora_x.y.z_aarch64.dmg` |
-| macOS (Intel) | `Tavora_x.y.z_x64.dmg` |
-| Windows | `Tavora_x.y.z_x64-setup.exe` or `.msi` |
-| Linux | `tavora_x.y.z_amd64.AppImage`, `.deb` or `.rpm` |
+| macOS (Apple Silicon) | `Anypen_x.y.z_aarch64.dmg` |
+| macOS (Intel) | `Anypen_x.y.z_x64.dmg` |
+| Windows | `Anypen_x.y.z_x64-setup.exe` or `.msi` |
+| Linux | `anypen_x.y.z_amd64.AppImage`, `.deb` or `.rpm` |
 
-### "Tavora can't be opened" on macOS
+### "Anypen can't be opened" on macOS
 
 The app is not notarized by Apple yet, so macOS blocks it the first time. Pick one of these:
 
 **Option A: System Settings (macOS 15 Sequoia and later)**
-1. Open Tavora once. macOS shows a warning: click **Done**.
+1. Open Anypen once. macOS shows a warning: click **Done**.
 2. Open **System Settings → Privacy & Security**.
-3. Scroll down to the message about Tavora and click **Open Anyway**.
+3. Scroll down to the message about Anypen and click **Open Anyway**.
 4. Confirm with your password or Touch ID, then click **Open Anyway** again.
 
 **Option B: Right-click (macOS 14 Sonoma and earlier)**
 1. In Finder, open **Applications**.
-2. Right-click (or Control-click) **Tavora** and choose **Open**.
+2. Right-click (or Control-click) **Anypen** and choose **Open**.
 3. Click **Open** in the dialog.
 
 **Option C: Terminal**
 ```bash
-xattr -dr com.apple.quarantine /Applications/Tavora.app
+xattr -dr com.apple.quarantine /Applications/Anypen.app
 ```
 
-You only need to do this once. Only bypass the warning for a copy you downloaded from [this repository's Releases page](https://github.com/ducnm9/TAVORA/releases).
+You only need to do this once. Only bypass the warning for a copy you downloaded from [this repository's Releases page](https://github.com/ducnm9/anypen/releases).
 
 ### Windows SmartScreen
 
@@ -91,12 +91,12 @@ If Windows shows "Windows protected your PC", click **More info → Run anyway**
 ### Linux AppImage
 
 ```bash
-chmod +x tavora_*.AppImage && ./tavora_*.AppImage
+chmod +x anypen_*.AppImage && ./anypen_*.AppImage
 ```
 
 ## How to use
 
-1. **Open Tavora.** The Studio window shows a QR code.
+1. **Open Anypen.** The Studio window shows a QR code.
 2. **Scan the QR code** with an iPad, tablet or phone on the same Wi‑Fi. It opens the drawing pad in the browser.
 3. **Start presenting.** The overlay picks your second screen (projector or external monitor) automatically. You can change it in Studio.
 4. **Switch modes** with the hotkeys or the Board / Slide buttons on the pad:
@@ -112,7 +112,7 @@ Drawing from a pad while the overlay is hidden shows it again. On the pad, the *
 
 ### Updates
 
-Tavora checks GitHub Releases once a day when it opens (you can turn this off in **About**). When a newer version exists, Studio shows an **Update available** badge; open it and click **Download update** to get the new installer. You can also check any time from the menu **Tavora → Check for Updates…** or the ⓘ button in Studio.
+Anypen checks GitHub Releases once a day when it opens (you can turn this off in **About**). When a newer version exists, Studio shows an **Update available** badge; open it and click **Download update** to get the new installer. You can also check any time from the menu **Anypen → Check for Updates…** or the ⓘ button in Studio.
 
 The check only sends a request to the public GitHub API; nothing about you or your rooms leaves your computer.
 
@@ -130,7 +130,7 @@ npm install
 npm run dev      # run the desktop app (reload the window to pick up changes in public/)
 npm run check    # JS syntax + rustfmt + clippy, same as CI
 npm run build    # installers in src-tauri/target/release/bundle/
-npm run demo     # regenerate docs/media (needs Tavora running, Google Chrome and ffmpeg)
+npm run demo     # regenerate docs/media (needs Anypen running, Google Chrome and ffmpeg)
 ```
 
 ### Project layout
@@ -177,7 +177,7 @@ scripts/record-demo.mjs Records the screenshots and demo video
 
 ## Author
 
-Made by [**ducnm9**](https://github.com/ducnm9). Source code: [github.com/ducnm9/TAVORA](https://github.com/ducnm9/TAVORA). Found a bug or have an idea? [Open an issue](https://github.com/ducnm9/TAVORA/issues/new/choose).
+Made by [**ducnm9**](https://github.com/ducnm9). Source code: [github.com/ducnm9/anypen](https://github.com/ducnm9/anypen). Found a bug or have an idea? [Open an issue](https://github.com/ducnm9/anypen/issues/new/choose).
 
 ## Contributing
 

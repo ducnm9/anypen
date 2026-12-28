@@ -1,4 +1,4 @@
-//! Tavora local-network server: serves the web UI and relays strokes between devices.
+//! Anypen local-network server: serves the web UI and relays strokes between devices.
 //! Same wire protocol as the original Node server, plus a room "mode" (off / slide / board)
 //! that drives the desktop overlay.
 
@@ -34,7 +34,7 @@ const ROOM_TTL: Duration = Duration::from_secs(12 * 60 * 60);
 const PALETTE: [&str; 8] = ["#FF6A3D", "#3DA5FF", "#2BD9A0", "#F5C542", "#B67CFF", "#FF5C8A", "#5CE1E6", "#9BE15D"];
 pub const SLIDE_PAGE: &str = "slide";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const REPO_URL: &str = "https://github.com/ducnm9/TAVORA";
+pub const REPO_URL: &str = "https://github.com/ducnm9/anypen";
 pub const AUTHOR_URL: &str = "https://github.com/ducnm9";
 
 /// Only links into the project or the author's profile may be opened from the UI.

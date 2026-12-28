@@ -3,11 +3,14 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- **Renamed the project from Tavora to Anypen** (the old name was already used by other apps), with a new logo. App identifier is now `app.anypen.desktop`; the repository is `ducnm9/anypen`.
+
 ### Added
 - English and Vietnamese UI, chosen from the device language, with an `EN` / `VI` switch and `?lang=` links.
 - `?name=` link parameter to skip the name prompt on pads.
 - English README with screenshots, demo video and install notes for macOS Gatekeeper and Windows SmartScreen; Vietnamese README in `README.vi.md`.
-- **About** dialog (author, GitHub repo, support link, version) from the ⓘ button in Studio and the **Tavora → About Tavora** menu.
+- **About** dialog (author, GitHub repo, support link, version) from the ⓘ button in Studio and the **Anypen → About Anypen** menu.
 - **Update check** against GitHub Releases: daily on launch (can be turned off), manual from **Check for Updates…**; shows an *Update available* badge with a download link.
 - Native app menu with Edit (copy/paste), Window and Help (GitHub, report an issue, release notes).
 - `npm run demo` (`scripts/record-demo.mjs`) to regenerate screenshots and the demo video with headless Chrome.

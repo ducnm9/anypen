@@ -1,10 +1,10 @@
-// Tavora i18n: Vietnamese source strings are the keys; English is looked up from them.
+// Anypen i18n: Vietnamese source strings are the keys; English is looked up from them.
 // Static HTML is translated automatically (text, title, aria-label, placeholder, alt),
 // including nodes added later. Strings with values use t('… {name} …', { name }).
 
 const EN = {
   // Landing
-  'Tavora — Every Device. Every Idea.': 'Tavora — Every Device. Every Idea.',
+  'Anypen — Every Device. Every Idea.': 'Anypen — Every Device. Every Idea.',
   'Mạng nội bộ': 'Local network',
   'Biến iPad, máy tính bảng Android, điện thoại hay bất kỳ máy tính nào thành bảng vẽ cho màn hình trình chiếu. Không cần cài app, chỉ cần quét mã QR.':
     'Turn an iPad, Android tablet, phone or any computer into a drawing pad for your presentation screen. No app to install: just scan a QR code.',
@@ -20,14 +20,14 @@ const EN = {
   'Trình chiếu': 'Present',
   'Mở màn hình trình chiếu trên máy chiếu, TV hay màn hình phụ. Nét vẽ hiện ngay lập tức.':
     'Open the presentation screen on a projector, TV or second monitor. Ink appears instantly.',
-  'Tavora · Every Device. Every Idea.': 'Tavora · Every Device. Every Idea.',
+  'Anypen · Every Device. Every Idea.': 'Anypen · Every Device. Every Idea.',
   'Các thiết bị cần dùng chung một mạng Wi‑Fi': 'All devices must be on the same Wi‑Fi network',
-  'Không tạo được phòng. Kiểm tra server Tavora đang chạy rồi thử lại.': 'Could not create a room. Make sure Tavora is running, then try again.',
+  'Không tạo được phòng. Kiểm tra server Anypen đang chạy rồi thử lại.': 'Could not create a room. Make sure Anypen is running, then try again.',
   'Mã phòng gồm 6 chữ số, hiện trên Studio hoặc màn hình trình chiếu.': 'The room code has 6 digits. You can find it in Studio or on the presentation screen.',
   'Không tìm thấy phòng {code}. Kiểm tra lại mã, hoặc tạo phòng mới.': 'Room {code} was not found. Check the code, or create a new room.',
 
   // Studio
-  'Tavora — trang chủ': 'Tavora — home',
+  'Anypen — trang chủ': 'Anypen — home',
   'Mở màn hình trình chiếu': 'Open presentation screen',
   'Lớp phủ màn hình': 'Screen overlay',
   'Chế độ lớp phủ': 'Overlay mode',
@@ -106,7 +106,7 @@ const EN = {
   'Ngôn ngữ': 'Language',
   'Có bản cập nhật': 'Update available',
   'Có bản cập nhật {v}': 'Update {v} available',
-  'Giới thiệu Tavora': 'About Tavora',
+  'Giới thiệu Anypen': 'About Anypen',
   'Đóng': 'Close',
   'Phiên bản': 'Version',
   'Bảng vẽ tương tác cho mọi thiết bị: vẽ từ iPad, máy tính bảng hay điện thoại, đè lên bất cứ thứ gì trên màn hình.':
@@ -155,14 +155,14 @@ const EN = {
   'Tên thiết bị': 'Device name',
   'Bắt đầu vẽ': 'Start drawing',
   'Mất kết nối': 'Connection lost',
-  'Đang thử kết nối lại với máy chủ Tavora. Nét vẽ mới sẽ được gửi khi có mạng trở lại.':
-    'Reconnecting to Tavora. New ink will be sent as soon as the connection is back.',
+  'Đang thử kết nối lại với máy chủ Anypen. Nét vẽ mới sẽ được gửi khi có mạng trở lại.':
+    'Reconnecting to Anypen. New ink will be sent as soon as the connection is back.',
   'Về trang chủ': 'Back to home',
   'Toàn màn hình': 'Full screen',
   'Trạng thái kết nối': 'Connection status',
   'Không tìm thấy phòng': 'Room not found',
   'Phòng {room} không còn tồn tại. Có thể máy chủ đã khởi động lại. Hãy quét lại mã QR trên Studio.':
-    'Room {room} no longer exists. Tavora may have restarted. Scan the QR code in Studio again.',
+    'Room {room} no longer exists. Anypen may have restarted. Scan the QR code in Studio again.',
   'Đã kết nối phòng {room}': 'Connected to room {room}',
 
   // Display
@@ -183,8 +183,8 @@ export const LANGS = { vi: 'Tiếng Việt', en: 'English' };
 function detect() {
   // ?lang=en / ?lang=vi in a link wins and is remembered (handy for shared QR links).
   const q = new URLSearchParams(location.search).get('lang');
-  if (q && LANGS[q]) { localStorage.setItem('tavora.lang', q); return q; }
-  const saved = localStorage.getItem('tavora.lang');
+  if (q && LANGS[q]) { localStorage.setItem('anypen.lang', q); return q; }
+  const saved = localStorage.getItem('anypen.lang');
   if (saved && LANGS[saved]) return saved;
   return (navigator.language || 'en').toLowerCase().startsWith('vi') ? 'vi' : 'en';
 }
@@ -202,7 +202,7 @@ export function t(text, vars) {
 }
 
 export function setLang(l) {
-  localStorage.setItem('tavora.lang', l);
+  localStorage.setItem('anypen.lang', l);
   location.reload();
 }
 

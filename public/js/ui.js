@@ -52,7 +52,7 @@ export function deviceIcon(peer) {
  * Options: { compact, extras: (el) => void }
  */
 export function buildToolbar(el, board, link, opts = {}) {
-  const saved = JSON.parse(localStorage.getItem('tavora.tool') || '{}');
+  const saved = JSON.parse(localStorage.getItem('anypen.tool') || '{}');
   Object.assign(board.tool, { tool: 'pen', color: COLORS_LIGHT[0], size: 1 }, saved);
   board.penOnly = !!saved.penOnly;
 
@@ -97,7 +97,7 @@ export function buildToolbar(el, board, link, opts = {}) {
 
   const palette = () => (board.page?.bg?.type === 'black' || board.page?.bg?.type === 'image' ? COLORS_DARK : COLORS_LIGHT);
 
-  const persist = () => localStorage.setItem('tavora.tool', JSON.stringify({ ...board.tool, penOnly: board.penOnly }));
+  const persist = () => localStorage.setItem('anypen.tool', JSON.stringify({ ...board.tool, penOnly: board.penOnly }));
 
   function renderColors() {
     const p = palette();
@@ -195,4 +195,4 @@ export function toaster(root = document.body) {
   };
 }
 
-export const LOGO = `<span class="tv-logo"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent)"/><path d="M9 11h14M16 11v12" stroke="#0c0d10" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="2.2" fill="#0c0d10"/></svg><b>TAVORA</b></span>`;
+export const LOGO = `<span class="tv-logo"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent)"/><path d="M9.5 24 16 8.5 22.5 24" fill="none" stroke="#0c0d10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18.6" r="2.3" fill="#0c0d10"/></svg><b>ANYPEN</b></span>`;

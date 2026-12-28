@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="src-tauri/icons/128x128@2x.png" width="96" alt="Logo Tavora">
+<img src="src-tauri/icons/128x128@2x.png" width="96" alt="Logo Anypen">
 
-# Tavora
+# Anypen
 
 **Every Device. Every Idea.**
 Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào, đè lên bất cứ thứ gì đang hiện trên màn hình.
 
-[![Bản mới nhất](https://img.shields.io/github/v/release/ducnm9/TAVORA?include_prereleases&label=release)](https://github.com/ducnm9/TAVORA/releases/latest)
+[![Bản mới nhất](https://img.shields.io/github/v/release/ducnm9/anypen?include_prereleases&label=release)](https://github.com/ducnm9/anypen/releases/latest)
 
 [English](README.md) · **Tiếng Việt**
 
@@ -17,9 +17,9 @@ Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào,
 
 </div>
 
-## Vì sao có Tavora
+## Vì sao có Anypen
 
-| Nỗi đau | Tavora giải quyết |
+| Nỗi đau | Anypen giải quyết |
 |---|---|
 | Muốn khoanh, vẽ minh hoạ trên slide nhưng vẽ bằng chuột rất xấu và mất nhịp | **Chế độ Slide** (`⌃⌥S`): lớp mực trong suốt nằm trên PowerPoint, Keynote, Canva, trình duyệt hay video |
 | Slide không đủ chỗ để giải thích kỹ | **Chế độ Bảng** (`⌃⌥B`): bảng trắng phủ màn hình. Bấm lại là về đúng slide |
@@ -30,9 +30,9 @@ Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào,
 
 | Studio (máy tính của bạn) | Pad (iPad, máy tính bảng, điện thoại) |
 |---|---|
-| <img src="docs/media/studio.png" alt="Tavora Studio với mã QR, điều khiển lớp phủ và bảng xem trước"> | <img src="docs/media/pad.png" alt="Tavora Pad đang vẽ lên slide"> |
+| <img src="docs/media/studio.png" alt="Anypen Studio với mã QR, điều khiển lớp phủ và bảng xem trước"> | <img src="docs/media/pad.png" alt="Anypen Pad đang vẽ lên slide"> |
 | **Màn hình trình chiếu** | **Trang chủ** |
-| <img src="docs/media/display.png" alt="Màn hình trình chiếu hiện slide đã vẽ"> | <img src="docs/media/landing.png" alt="Trang chủ Tavora"> |
+| <img src="docs/media/display.png" alt="Màn hình trình chiếu hiện slide đã vẽ"> | <img src="docs/media/landing.png" alt="Trang chủ Anypen"> |
 
 <sub>Ảnh chụp ở giao diện tiếng Anh. Giao diện tiếng Việt giống hệt.</sub>
 
@@ -49,33 +49,33 @@ Bảng vẽ tương tác cho mọi thiết bị: vẽ từ bất kỳ máy nào,
 
 ## Cài đặt
 
-Tải bộ cài cho máy của bạn ở trang [**Releases**](https://github.com/ducnm9/TAVORA/releases/latest).
+Tải bộ cài cho máy của bạn ở trang [**Releases**](https://github.com/ducnm9/anypen/releases/latest).
 
 | Hệ điều hành | File |
 |---|---|
-| macOS (Apple Silicon) | `Tavora_x.y.z_aarch64.dmg` |
-| macOS (Intel) | `Tavora_x.y.z_x64.dmg` |
-| Windows | `Tavora_x.y.z_x64-setup.exe` hoặc `.msi` |
-| Linux | `tavora_x.y.z_amd64.AppImage`, `.deb` hoặc `.rpm` |
+| macOS (Apple Silicon) | `Anypen_x.y.z_aarch64.dmg` |
+| macOS (Intel) | `Anypen_x.y.z_x64.dmg` |
+| Windows | `Anypen_x.y.z_x64-setup.exe` hoặc `.msi` |
+| Linux | `anypen_x.y.z_amd64.AppImage`, `.deb` hoặc `.rpm` |
 
-### macOS báo "Không thể mở Tavora"
+### macOS báo "Không thể mở Anypen"
 
 App chưa được Apple công chứng (notarize), nên lần đầu macOS sẽ chặn. Chọn một trong các cách sau:
 
 **Cách A: Cài đặt hệ thống (macOS 15 Sequoia trở lên)**
-1. Mở Tavora một lần. macOS hiện cảnh báo: bấm **Xong**.
+1. Mở Anypen một lần. macOS hiện cảnh báo: bấm **Xong**.
 2. Mở **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**.
-3. Kéo xuống dòng thông báo về Tavora, bấm **Vẫn mở**.
+3. Kéo xuống dòng thông báo về Anypen, bấm **Vẫn mở**.
 4. Xác nhận bằng mật khẩu hoặc Touch ID, rồi bấm **Vẫn mở** thêm lần nữa.
 
 **Cách B: Chuột phải (macOS 14 Sonoma trở xuống)**
 1. Trong Finder, mở thư mục **Ứng dụng**.
-2. Chuột phải (hoặc Control + bấm) vào **Tavora**, chọn **Mở**.
+2. Chuột phải (hoặc Control + bấm) vào **Anypen**, chọn **Mở**.
 3. Bấm **Mở** trong hộp thoại.
 
 **Cách C: Terminal**
 ```bash
-xattr -dr com.apple.quarantine /Applications/Tavora.app
+xattr -dr com.apple.quarantine /Applications/Anypen.app
 ```
 
 Chỉ cần làm một lần. Chỉ bỏ qua cảnh báo với bản tải từ trang Releases của repo này.
@@ -87,12 +87,12 @@ Nếu Windows hiện "Windows đã bảo vệ PC của bạn", bấm **Thông ti
 ### Linux AppImage
 
 ```bash
-chmod +x tavora_*.AppImage && ./tavora_*.AppImage
+chmod +x anypen_*.AppImage && ./anypen_*.AppImage
 ```
 
 ## Cách dùng
 
-1. **Mở Tavora.** Cửa sổ Studio hiện mã QR.
+1. **Mở Anypen.** Cửa sổ Studio hiện mã QR.
 2. **Quét mã QR** bằng iPad, máy tính bảng hoặc điện thoại trong cùng mạng Wi‑Fi. Bảng vẽ mở ngay trong trình duyệt.
 3. **Bắt đầu trình chiếu.** Lớp phủ tự chọn màn hình phụ (máy chiếu hoặc màn hình ngoài). Bạn đổi được trong Studio.
 4. **Chuyển chế độ** bằng phím nóng hoặc nút Bảng / Slide trên Pad:
@@ -108,7 +108,7 @@ Vẽ từ Pad khi lớp phủ đang ẩn sẽ tự hiện lại. Trên Pad, nút
 
 ### Cập nhật
 
-Mỗi ngày một lần, khi mở app, Tavora kiểm tra GitHub Releases (có thể tắt trong mục **Giới thiệu**). Khi có bản mới hơn, Studio hiện nhãn **Có bản cập nhật**; mở ra và bấm **Tải bản mới** để tải bộ cài mới. Bạn cũng có thể kiểm tra bất cứ lúc nào từ menu **Tavora → Check for Updates…** hoặc nút ⓘ trong Studio.
+Mỗi ngày một lần, khi mở app, Anypen kiểm tra GitHub Releases (có thể tắt trong mục **Giới thiệu**). Khi có bản mới hơn, Studio hiện nhãn **Có bản cập nhật**; mở ra và bấm **Tải bản mới** để tải bộ cài mới. Bạn cũng có thể kiểm tra bất cứ lúc nào từ menu **Anypen → Check for Updates…** hoặc nút ⓘ trong Studio.
 
 Việc kiểm tra chỉ gửi một yêu cầu tới API công khai của GitHub; không có thông tin nào về bạn hay phòng vẽ rời khỏi máy.
 
@@ -126,7 +126,7 @@ npm install
 npm run dev      # chạy app desktop (sửa file trong public/ chỉ cần tải lại cửa sổ)
 npm run check    # cú pháp JS + rustfmt + clippy, giống CI
 npm run build    # bộ cài nằm ở src-tauri/target/release/bundle/
-npm run demo     # tạo lại ảnh/video trong docs/media (cần Tavora đang chạy, Google Chrome và ffmpeg)
+npm run demo     # tạo lại ảnh/video trong docs/media (cần Anypen đang chạy, Google Chrome và ffmpeg)
 ```
 
 Cấu trúc thư mục, quy trình phát hành và lộ trình: xem [README tiếng Anh](README.md#project-layout).
@@ -141,7 +141,7 @@ Cấu trúc thư mục, quy trình phát hành và lộ trình: xem [README ti�
 
 ## Tác giả
 
-Tạo bởi [**ducnm9**](https://github.com/ducnm9). Mã nguồn: [github.com/ducnm9/TAVORA](https://github.com/ducnm9/TAVORA). Gặp lỗi hoặc có ý tưởng? [Mở một issue](https://github.com/ducnm9/TAVORA/issues/new/choose).
+Tạo bởi [**ducnm9**](https://github.com/ducnm9). Mã nguồn: [github.com/ducnm9/anypen](https://github.com/ducnm9/anypen). Gặp lỗi hoặc có ý tưởng? [Mở một issue](https://github.com/ducnm9/anypen/issues/new/choose).
 
 ## Đóng góp
 

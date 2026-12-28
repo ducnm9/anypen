@@ -1,0 +1,36 @@
+name: Linux ARM64 build
+
+# Builds the Linux ARM64 installers (.deb, .AppImage, .rpm) as workflow
+# artifacts, for testing on ARM machines between releases.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["src-tauri/**", ".github/workflows/linux-arm64.yml"]
+
+jobs:
+  bundle:
+    runs-on: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npx tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anypen-linux-arm64
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            src-tauri/target/release/bundle/rpm/*.rpm
+          if-no-files-found: error

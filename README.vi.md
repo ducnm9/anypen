@@ -56,7 +56,8 @@ Tải bộ cài cho máy của bạn ở trang [**Releases**](https://github.com
 | macOS (Apple Silicon) | `Anypen_x.y.z_aarch64.dmg` |
 | macOS (Intel) | `Anypen_x.y.z_x64.dmg` |
 | Windows | `Anypen_x.y.z_x64-setup.exe` hoặc `.msi` |
-| Linux | `anypen_x.y.z_amd64.AppImage`, `.deb` hoặc `.rpm` |
+| Linux (x86_64) | `Anypen_x.y.z_amd64.AppImage`, `.deb` hoặc `.rpm` |
+| Linux (ARM64) | `Anypen_x.y.z_aarch64.AppImage`, `_arm64.deb` hoặc `.aarch64.rpm` (từ bản 0.3.1) |
 
 ### macOS báo "Không thể mở Anypen"
 
@@ -99,7 +100,7 @@ Trên macOS, tường lửa mặc định đang tắt; nếu bạn đã bật, h
 ### Linux AppImage
 
 ```bash
-chmod +x anypen_*.AppImage && ./anypen_*.AppImage
+chmod +x Anypen_*.AppImage && ./Anypen_*.AppImage
 ```
 
 ## Cách dùng

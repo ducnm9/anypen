@@ -60,7 +60,8 @@ Download the installer for your system from the [**Releases**](https://github.co
 | macOS (Apple Silicon) | `Anypen_x.y.z_aarch64.dmg` |
 | macOS (Intel) | `Anypen_x.y.z_x64.dmg` |
 | Windows | `Anypen_x.y.z_x64-setup.exe` or `.msi` |
-| Linux | `anypen_x.y.z_amd64.AppImage`, `.deb` or `.rpm` |
+| Linux (x86_64) | `Anypen_x.y.z_amd64.AppImage`, `.deb` or `.rpm` |
+| Linux (ARM64) | `Anypen_x.y.z_aarch64.AppImage`, `_arm64.deb` or `.aarch64.rpm` (from 0.3.1) |
 
 ### "Anypen can't be opened" on macOS
 
@@ -103,7 +104,7 @@ On macOS the firewall is off by default; if you turned it on, allow Anypen when 
 ### Linux AppImage
 
 ```bash
-chmod +x anypen_*.AppImage && ./anypen_*.AppImage
+chmod +x Anypen_*.AppImage && ./Anypen_*.AppImage
 ```
 
 ## How to use

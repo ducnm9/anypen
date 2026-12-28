@@ -307,7 +307,7 @@ footer a:hover { color: var(--text); }
         </details>
         <details>
           <summary data-i="l.title">Running the Linux AppImage</summary>
-          <div class="body"><span class="code">chmod +x anypen_*.AppImage &amp;&amp; ./anypen_*.AppImage</span></div>
+          <div class="body"><span class="code">chmod +x Anypen_*.AppImage &amp;&amp; ./Anypen_*.AppImage</span></div>
         </details>
       </div>
     </div>
@@ -429,9 +429,12 @@ const KINDS = [
   { os: 'mac', test: /x64\.dmg$/i, label: 'Intel (.dmg)' },
   { os: 'win', test: /setup\.exe$/i, label: 'Installer (.exe)' },
   { os: 'win', test: /\.msi$/i, label: 'MSI (.msi)' },
-  { os: 'linux', test: /\.AppImage$/i, label: 'AppImage' },
-  { os: 'linux', test: /\.deb$/i, label: 'Debian / Ubuntu (.deb)' },
-  { os: 'linux', test: /\.rpm$/i, label: 'Fedora / RHEL (.rpm)' },
+  { os: 'linux', test: /amd64\.AppImage$/i, label: 'AppImage · x86_64' },
+  { os: 'linux', test: /amd64\.deb$/i, label: 'Debian / Ubuntu (.deb) · x86_64' },
+  { os: 'linux', test: /x86_64\.rpm$/i, label: 'Fedora / RHEL (.rpm) · x86_64' },
+  { os: 'linux', test: /aarch64\.AppImage$/i, label: 'AppImage · ARM64' },
+  { os: 'linux', test: /arm64\.deb$/i, label: 'Debian / Ubuntu (.deb) · ARM64' },
+  { os: 'linux', test: /aarch64\.rpm$/i, label: 'Fedora / RHEL (.rpm) · ARM64' },
 ];
 let release, releaseState = 'loading';
 const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;

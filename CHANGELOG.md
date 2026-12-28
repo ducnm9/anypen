@@ -4,6 +4,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 ### Added
+- Linux ARM64 installers (`.deb`, `.AppImage`, `.rpm`) built on GitHub's ARM runners: in every release from now on, and on demand from the *Linux ARM64 build* workflow.
 - Windows Firewall help in the README (English/Vietnamese) and on the landing page: allow Anypen on first launch, and how to fix it after clicking Cancel. Found while testing 0.3.0 on Windows 11.
 
 ## [0.3.0] - 2026-12-28

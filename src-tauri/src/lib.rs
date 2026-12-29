@@ -252,8 +252,9 @@ pub fn run() {
                 .visible(false)
                 .build()?;
             // On Linux this waits for the first show (see show_overlay): the hidden GTK window has no GdkWindow yet.
-            #[cfg(not(target_os = "linux"))]
-            overlay.set_ignore_cursor_events(true)?;
+            if cfg!(not(target_os = "linux")) {
+                overlay.set_ignore_cursor_events(true)?;
+            }
             #[cfg(target_os = "macos")]
             mac::configure_overlay(&overlay);
             place_overlay(&handle);

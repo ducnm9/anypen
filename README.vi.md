@@ -147,7 +147,8 @@ Cấu trúc thư mục, quy trình phát hành và lộ trình: xem [README ti�
 
 ## Giới hạn hiện tại
 
-- Đã thử trên macOS. Bản Windows và Linux do CI build, chưa thử bằng tay. Trên Linux Wayland, lớp phủ và phím nóng bị hạn chế.
+- Đã thử bằng tay trên macOS, Windows 11 (ARM) và Ubuntu 26.04 (ARM64).
+- **Linux chạy Wayland** (mặc định của Ubuntu): phím nóng toàn hệ thống (⌃⌥B / ⌃⌥S / Esc) không hoạt động và lớp phủ không luôn nằm trên cùng. Hãy bật Board hoặc Slide bằng nút trong Studio hoặc từ Pad.
 - Lớp phủ trên Keynote/PowerPoint đang chiếu **toàn màn hình** cần thử thêm trên nhiều máy.
 - Ở chế độ Slide, Pad chưa thấy được slide phía dưới (dự kiến: xem trước màn hình trình chiếu ngay trên Pad).
 - Phòng lưu trong bộ nhớ: thoát app là mất. Phòng chưa có mật khẩu: ai cùng Wi‑Fi có mã 6 số đều vào được.

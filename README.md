@@ -175,7 +175,8 @@ site/                   Landing page, published to GitHub Pages
 
 ## Known limitations
 
-- Tested on macOS. Windows and Linux builds come from CI and have not been tried by hand yet. Overlays and global hotkeys are limited on Linux Wayland.
+- Tested by hand on macOS, Windows 11 (ARM) and Ubuntu 26.04 (ARM64).
+- **Linux on Wayland** (the Ubuntu default): global hotkeys (⌃⌥B / ⌃⌥S / Esc) do not work and the overlay is not kept above other windows. Turn Board or Slide on from the Studio buttons or from a pad instead.
 - The overlay over **full-screen** Keynote/PowerPoint still needs confirming on more setups.
 - In Slide mode the pad does not show the slide underneath yet (planned: live screen preview on the pad).
 - Rooms live in memory: quitting the app clears them. Rooms have no password: anyone on the same Wi‑Fi with the 6-digit code can join.

@@ -51,14 +51,15 @@ fn monitors(app: &AppHandle) -> Vec<Monitor> {
 /// Prefer the external screen (projector / second monitor); fall back to the main one.
 fn default_display(app: &AppHandle) -> usize {
     let list = monitors(app);
-    let primary = app.primary_monitor().ok().flatten();
+    let primary = app.primary_monitor().ok().flatten().or_else(|| list.first().cloned());
     list.iter().position(|m| primary.as_ref().is_none_or(|p| p.position() != m.position())).unwrap_or(0)
 }
 
 fn refresh_displays(app: &AppHandle) {
     let st = app.state::<AppState>();
     let selected = *st.display.lock().unwrap();
-    let primary = app.primary_monitor().ok().flatten();
+    // Wayland does not report a primary monitor: treat the first one as the main screen.
+    let primary = app.primary_monitor().ok().flatten().or_else(|| monitors(app).into_iter().next());
     let mut extra = 0;
     let list = monitors(app)
         .iter()
@@ -103,7 +104,13 @@ fn show_overlay(win: &WebviewWindow, visible: bool) {
     }
     #[cfg(not(target_os = "macos"))]
     {
-        let _ = if visible { win.show() } else { win.hide() };
+        if visible {
+            let _ = win.show();
+            // GTK only has a GdkWindow once the window is shown; setting the input shape earlier panics in tao.
+            let _ = win.set_ignore_cursor_events(true);
+        } else {
+            let _ = win.hide();
+        }
     }
 }
 
@@ -244,7 +251,10 @@ pub fn run() {
                 .focused(false)
                 .visible(false)
                 .build()?;
-            overlay.set_ignore_cursor_events(true)?;
+            // On Linux this waits for the first show (see show_overlay): the hidden GTK window has no GdkWindow yet.
+            if cfg!(not(target_os = "linux")) {
+                overlay.set_ignore_cursor_events(true)?;
+            }
             #[cfg(target_os = "macos")]
             mac::configure_overlay(&overlay);
             place_overlay(&handle);

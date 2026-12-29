@@ -4,11 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-29
+
 ### Fixed
 - Linux: the screen overlay never appeared (a panic at startup stopped all window updates).
 - Wayland: the only screen was labelled as an external display.
 
 ### Added
+- macOS Intel (x86_64) build, missing from 0.3.0.
 - Linux ARM64 installers (`.deb`, `.AppImage`, `.rpm`) built on GitHub's ARM runners: in every release from now on, and on demand from the *Linux ARM64 build* workflow.
 - Windows Firewall help in the README (English/Vietnamese) and on the landing page: allow Anypen on first launch, and how to fix it after clicking Cancel. Found while testing 0.3.0 on Windows 11.
 
@@ -46,5 +49,6 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Multi-device web whiteboard: Studio, Pad and Display, joined with a QR code.
 - Pressure-sensitive pen, highlighter, eraser, laser, undo/redo, pages, page backgrounds, slide image upload, PNG export.
 
-[Unreleased]: https://github.com/ducnm9/anypen/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ducnm9/anypen/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/ducnm9/anypen/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ducnm9/anypen/releases/tag/v0.3.0
